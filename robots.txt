@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://energi-hubben.github.io/Kraftkollen/sitemap.xml

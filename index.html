@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f4f5f6" />
+<script>
+  (function() {
+    try {
+      var t = localStorage.getItem('kraftkollen-theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch(e) {}
+  })();
+</script>
+<title>Kraftkollen: Vem betalar elnotan?</title>
+<meta name="description" content="När det blåser mindre i Tyskland och Danmark blir elen dyrare i södra Sverige. Livepriser på el och vind, och hur utlandskablar och datacenter påverkar elnotan." />
+<link rel="icon" type="image/png" href="tiger-square.png" />
+<link rel="apple-touch-icon" href="tiger-square.png" />
+<link rel="canonical" href="https://energi-hubben.github.io/Kraftkollen/" />
+<meta property="og:title" content="Kraftkollen: Vem betalar elnotan?" />
+<meta property="og:description" content="När det blåser mindre i Tyskland och Danmark blir elen dyrare i södra Sverige. Livepriser på el och vind, och hur utlandskablar och datacenter påverkar elnotan." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kraftkollen" />
+<meta property="og:locale" content="sv_SE" />
+<meta property="og:url" content="https://energi-hubben.github.io/Kraftkollen/" />
+<meta property="og:image" content="https://energi-hubben.github.io/Kraftkollen/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Kraftkollen: En svensk tiger inte!!! Rekordpris 8,98 kr/kWh i SE4." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Kraftkollen: Vem betalar elnotan?" />
+<meta name="twitter:description" content="När det blåser mindre i Tyskland och Danmark blir elen dyrare i södra Sverige." />
+<meta name="twitter:image" content="https://energi-hubben.github.io/Kraftkollen/og.png" />
+<meta name="twitter:image:alt" content="Kraftkollen: En svensk tiger inte!!! Rekordpris 8,98 kr/kWh i SE4." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://energi-hubben.github.io/Kraftkollen/#website","url":"https://energi-hubben.github.io/Kraftkollen/","name":"Kraftkollen","description":"Live elpriser och vind, och hur utlandskablar, datacenter och elnätskö påverkar elnotan i södra Sverige.","inLanguage":"sv-SE","isAccessibleForFree":true},{"@type":"WebPage","@id":"https://energi-hubben.github.io/Kraftkollen/#webpage","url":"https://energi-hubben.github.io/Kraftkollen/","name":"Kraftkollen: Vem betalar elnotan?","isPartOf":{"@id":"https://energi-hubben.github.io/Kraftkollen/#website"},"inLanguage":"sv-SE","isAccessibleForFree":true}]}
+</script>
+<style>
+  :root {
+    --bg:#f4f5f6;
+    --card:#ffffff;
+    --ink:#111418;
+    --muted:#5b6572;
+    --faint:#66707c;
+    --line:#e2e5e9;
+    --line-strong:#cbd1d8;
+    --accent:#b33724;
+    --accent-dark:#8c2718;
+    --accent-soft:#fbece8;
+    --blue:#2b5f7d;
+    --blue-soft:#eaf1f6;
+    --green:#2b7354;
+    --green-soft:#e9f4ee;
+    --amber:#8a5a06;
+    --amber-soft:#fbf1dd;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 14px 34px -22px rgba(16,24,40,.35);
+    --focus:#2b5f7d;
+    --inverse-bg:#111418;
+    --inverse-ink:#ffffff;
+    --header-bg:rgba(255,255,255,.86);
+    --tabs-bg:rgba(244,245,246,.94);
+    --surface-soft:#fbfcfd;
+    --surface-raise:#ffffff;
+    --surface-accent:#f7f9fa;
+    --bar-track:#eef1f3;
+    --seg-bg:#f2f4f5;
+    --hover-soft:#f6f8f9;
+  }
+
+  [data-theme="dark"] {
+    --bg:#111418;
+    --card:#1a1e24;
+    --ink:#f0f2f5;
+    --muted:#a0a8b4;
+    --faint:#8b93a1;
+    --line:#2d333d;
+    --line-strong:#3d4552;
+    --accent:#d45c4a;
+    --accent-dark:#f08072;
+    --accent-soft:#3d1a16;
+    --blue:#5a9bd8;
+    --blue-soft:#1a2a3a;
+    --green:#4ac98c;
+    --green-soft:#1a3a2a;
+    --amber:#e8b84d;
+    --amber-soft:#3a2d10;
+    --inverse-bg:#1a1e24;
+    --inverse-ink:#f0f2f5;
+    --header-bg:rgba(17,20,24,.86);
+    --tabs-bg:rgba(17,20,24,.94);
+    --surface-soft:#1e242c;
+    --surface-raise:#242b36;
+    --surface-accent:#1a1e24;
+    --bar-track:#2d333d;
+    --seg-bg:#0b0e11;
+    --hover-soft:#242b36;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 var(--sans);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  a{color:var(--blue);text-underline-offset:3px}
+  b,strong{font-weight:650}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .skip-link{
+    position:absolute;left:-9999px;top:12px;z-index:100;background:var(--inverse-bg);color:var(--inverse-ink);
+    padding:10px 16px;border-radius:10px;text-decoration:none
+  }
+  .skip-link:focus{left:12px}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+  /* ---------- Header ---------- */
+  .site-header{background:var(--header-bg);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+  .brand-mark{
+    width:48px;height:31px;border-radius:7px;background:#0d0f12;
+    display:block;object-fit:cover;flex:none
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.2}
+  .brand-text strong{font-size:15px;letter-spacing:.01em}
+  .brand-text small{font-size:11.5px;color:var(--muted)}
+  .proto{
+    display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;
+    color:var(--amber);background:var(--amber-soft);border:1px solid #efdcb4;
+    padding:5px 10px;border-radius:999px;white-space:nowrap;cursor:help
+  }
+  .proto .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+
+  .theme-toggle{
+    display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);
+    border-radius:999px;background:var(--card);color:var(--ink);font:600 13px/1 var(--sans);
+    cursor:pointer;transition:background .15s,border-color .15s,color .15s;
+  }
+  .theme-toggle:hover{background:var(--line-strong)}
+  .theme-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .theme-toggle[aria-pressed="true"] .theme-icon{transform:rotate(180deg)}
+  .theme-icon{display:inline-block;transition:transform .2s}
+
+  /* ---------- Dela ---------- */
+  .share{padding:24px 22px 0}
+  .share-title{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  .share-row{display:flex;flex-wrap:wrap;gap:8px}
+  .share-btn{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);
+    background:var(--surface-soft);color:var(--ink);border-radius:999px;padding:8px 14px;
+    font:600 12.5px/1 var(--sans);text-decoration:none;cursor:pointer
+  }
+  .share-btn:hover{background:var(--hover-soft)}
+  .share-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .share-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  [data-theme="dark"] .share-btn--primary{color:#111418}
+  @media print{.share{display:none !important}}
+
+  /* ---------- Debatt ---------- */
+  .debate{margin-top:18px}
+  .debate-card{
+    position:relative;overflow:hidden;background:var(--inverse-bg);color:var(--inverse-ink);
+    border-radius:16px;padding:20px 24px 20px 26px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center
+  }
+  .debate-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .debate-brand img{display:block;width:150px;height:auto;border-radius:9px}
+  .debate-motto{font:700 11.5px/1.25 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f2a68f}
+  @media(max-width:700px){
+    .debate-card{grid-template-columns:1fr;gap:14px;padding:18px 20px}
+    .debate-brand img{width:112px}
+    .debate-motto{font-size:10.5px}
+  }
+  .debate-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#b33724}
+  .debate-kicker{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f2a68f;margin:0 0 8px}
+  .debate h2{font-size:clamp(1.25rem,2.5vw,1.75rem);line-height:1.18;margin:0;max-width:28em}
+  .debate-cta{
+    display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:9px 15px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.38);background:transparent;color:inherit;
+    font:650 13px/1 var(--sans);cursor:pointer;text-decoration:none
+  }
+  .debate-cta:hover{background:rgba(255,255,255,.12)}
+  .debate-cta:focus-visible{outline:2px solid #f2a68f;outline-offset:3px}
+
+  dialog.debatt{
+    max-width:760px;width:calc(100vw - 28px);max-height:86vh;border:0;border-radius:18px;padding:0;
+    background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.55)
+  }
+  dialog.debatt::backdrop{background:rgba(8,10,13,.62)}
+  .debatt-inner{padding:26px 28px 30px;max-height:86vh;overflow:auto}
+  .debatt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .debatt-close{
+    flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface-raise);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;
+    display:grid;place-items:center
+  }
+  .debatt-close:hover{background:var(--hover-soft)}
+  .debatt-close:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .debatt-kicker{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-dark);margin:0 0 8px}
+  .debatt h2{font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.16;margin:0 0 14px;max-width:30em}
+  .debatt h3{font-family:var(--sans);font-size:15px;line-height:1.4;margin:18px 0 10px;color:var(--ink)}
+  .debatt p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .debatt p b,.debatt li b{color:var(--ink)}
+  .debatt ul{margin:0 0 14px;padding-left:20px;display:grid;gap:8px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+  .debatt .debatt-note{font-size:12px;color:var(--faint);margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+
+  /* ---------- Nyhetsticker ---------- */
+  .news-ticker-wrap{margin-top:18px}
+  .news-ticker{
+    display:flex;align-items:stretch;background:var(--inverse-bg);color:var(--inverse-ink);
+    border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)
+  }
+  .news-ticker__label{
+    flex:none;display:flex;align-items:center;gap:8px;background:#b33724;color:#fff;
+    font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:13px 18px;white-space:nowrap
+  }
+  .news-ticker__label::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+  .news-ticker__viewport{
+    flex:1;overflow:hidden;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
+    mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)
+  }
+  .news-ticker__track{display:flex;gap:2.4rem;margin:0;padding:0;list-style:none;width:max-content;animation:ticker-scroll 25s linear infinite}
+  .news-ticker:hover .news-ticker__track,.news-ticker:focus-within .news-ticker__track{animation-play-state:paused}
+  .news-ticker__track li{display:flex;align-items:center;padding:12px 0;font-size:13.5px;font-weight:500}
+  .news-ticker__track li::before{content:"*";color:var(--faint);margin-right:1.4rem;font-size:1.1rem}
+  .news-ticker__track li a{color:inherit;text-decoration:none;white-space:nowrap}
+  .news-ticker__track li a:hover,.news-ticker__track li a:focus-visible{color:#f2a68f;text-decoration:underline;text-underline-offset:3px}
+  @keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .wind-flag.is-calm{animation:none}
+    .news-ticker__track{animation:none;flex-wrap:wrap;width:auto}
+    .news-ticker__track [aria-hidden="true"]{display:none}
+    .news-ticker__viewport{overflow-x:auto}
+  }
+  @media(max-width:600px){
+    .news-ticker__label{padding:10px 12px;font-size:11px;gap:6px}
+    .news-ticker__track li{font-size:12.5px;padding:10px 0}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:46px 0 10px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:38px;align-items:start;margin-top:6px}
+  .hero-copy{padding-top:8px}
+  .kicker{
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px
+  }
+  .hero h1{font-size:clamp(2.3rem,4.7vw,3.55rem);line-height:1.04;letter-spacing:-.025em}
+  .lead{
+    font-family:var(--serif);font-size:clamp(1.18rem,2.3vw,1.5rem);line-height:1.34;
+    letter-spacing:-.01em;color:var(--ink);margin-top:16px;max-width:22em
+  }
+  .sublead{max-width:32em;font-size:.95rem;color:var(--muted);margin-top:10px}
+
+  .record{
+    position:relative;overflow:hidden;background:var(--inverse-bg);color:var(--inverse-ink);
+    border-radius:18px;padding:22px 24px 20px;
+    box-shadow:0 22px 46px -28px rgba(0,0,0,.7)
+  }
+  .record::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),#e8896f)
+  }
+  .record-kicker{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f2a68f;margin-bottom:12px}
+  .record-value{
+    font-family:var(--serif);font-size:clamp(2.9rem,5.2vw,3.6rem);line-height:.98;
+    letter-spacing:-.03em;font-variant-numeric:tabular-nums
+  }
+  .record-value span{
+    font-family:var(--sans);font-size:.25em;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:#a9b2bb;margin-left:6px
+  }
+  .record-date{font-size:12.5px;color:#c3cad1;margin-top:10px}
+  .record-note{
+    font-size:13px;line-height:1.5;color:#e8ecef;margin-top:14px;padding-top:13px;
+    border-top:1px solid rgba(255,255,255,.14)
+  }
+  .record-src{font-size:11px;color:#9aa3ad;margin-top:12px}
+  .record-src a{color:#d3d9de}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px 17px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px
+  }
+  .stat-label{font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .stat b{font-size:clamp(1.35rem,3vw,1.7rem);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat b small{font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:0}
+  .stat-note{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .stat--pizza{gap:0}
+  .pizza-zone{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+  .pizza-zone:first-of-type{border-top:0}
+  .pz{font-weight:700;color:var(--ink);font-size:13px}
+  .pz-price{font-size:13px;color:var(--muted);white-space:nowrap}
+  .pz-price b{font-size:1.15rem;color:var(--ink);font-variant-numeric:tabular-nums}
+  .pz-price small{font-size:.68em;color:var(--muted);font-weight:600}
+  .pz-cost{font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
+  .pz-cost b{color:var(--ink);font-size:.98rem;font-variant-numeric:tabular-nums}
+  .stat-value{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .updated{font-size:12px;color:var(--faint);margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .testflag{color:var(--amber);font-weight:650}
+  .testflag.is-err{color:var(--accent-dark)}
+  .testflag.is-live{color:var(--green)}
+  .retry-btn{background:var(--accent);color:#fff;border:0;border-radius:4px;padding:4px 12px;font:600 12px/1 var(--sans);cursor:pointer;white-space:nowrap}
+  .retry-btn:hover{filter:brightness(1.1)}
+  .retry-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  [data-theme="dark"] .retry-btn{color:#111418}
+
+  /* ---------- Elbehovet ---------- */
+  .behov{
+    margin-top:28px;display:grid;grid-template-columns:minmax(0,262px) minmax(0,1fr);
+    gap:6px 34px;align-items:start;border-left:4px solid var(--accent)
+  }
+  .behov-head .kicker{margin-bottom:8px}
+  .behov h2{font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.15}
+  .behov-list{
+    list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;
+    gap:10px 24px;font-size:13.5px;line-height:1.5;color:var(--muted)
+  }
+  .behov-list li{position:relative;padding-left:15px}
+  .behov-list li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .behov-list b{color:var(--ink);font-weight:650}
+  .behov-src{grid-column:1/-1;font-size:11.5px;color:var(--faint);margin-top:4px}
+  .behov-src a{color:var(--faint)}
+
+  /* ---------- Tabs ---------- */
+  .tabs-wrap{position:sticky;top:0;z-index:20;background:var(--tabs-bg);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-top:34px}
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;
+    padding:15px 6px 13px;margin-right:18px;white-space:nowrap;cursor:pointer;
+    font:600 14.5px/1 var(--sans);color:var(--muted);display:inline-flex;align-items:center;gap:8px
+  }
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+  .tab-num{font-size:10.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+  .tab[aria-selected="true"] .tab-num{color:var(--accent)}
+
+  /* ---------- Panels & cards ---------- */
+  .panel{padding:38px 0 20px}
+  .panel[hidden]{display:none}
+  .panel-head{max-width:46em;margin-bottom:24px}
+  .panel h2{font-size:clamp(1.6rem,3.4vw,2.1rem)}
+  .panel-lead{color:var(--muted);margin-top:8px;font-size:1.02rem}
+  .grid{display:grid;gap:16px}
+  .cols-2{grid-template-columns:1.06fr .94fr}
+  .cols-3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow)
+  }
+  .card h3{font-size:1.22rem;margin-bottom:2px}
+  .card h4{font-size:1.02rem;font-family:var(--sans);font-weight:650;letter-spacing:0}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .footnote{font-size:12px;line-height:1.5;color:var(--faint);margin-top:14px}
+  .footnote b{color:var(--muted);font-weight:650}
+  .tag{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:4px 9px
+  }
+  .pill{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:3px 10px}
+  .pill--amber{color:var(--amber);background:var(--amber-soft)}
+  .pill--red{color:var(--accent-dark);background:var(--accent-soft)}
+  .pill--green{color:var(--green);background:var(--green-soft)}
+  .pill--fact{color:var(--blue);background:var(--blue-soft)}
+
+  /* ---------- Wind power curve ---------- */
+  .big-num{font-size:clamp(2.9rem,7vw,3.8rem);font-weight:700;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:14px 0 6px}
+  .big-num span{font-size:.32em;font-weight:600;color:var(--muted);letter-spacing:0}
+  .wind-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 4px}
+  .wind-hero .big-num{margin:0}
+  .wind-flag{
+    position:relative;width:52px;height:52px;border-radius:50%;flex:none;
+    background:rgb(var(--c, 179, 55, 36));color:#fff;display:grid;place-items:center;
+    font:800 26px/1 var(--sans);
+    box-shadow:0 0 0 3px rgba(var(--c, 179, 55, 36), .16)
+  }
+  .wind-flag::after{
+    content:"";position:absolute;inset:-2px;border-radius:50%;
+    border:2px solid rgba(var(--c, 179, 55, 36), .55);
+    transform-origin:center;will-change:transform,opacity;pointer-events:none;
+    animation:vindpuls 2.2s ease-out infinite
+  }
+  /* När det är vindstilla: röd varningsfärg (nära RAL 3026) och blinkande utropstecken */
+  .wind-flag.is-calm{
+    background:#e60000;
+    box-shadow:0 0 0 4px rgba(230,0,0,.22);
+    animation:vindblink 1s steps(1,end) infinite
+  }
+  .wind-flag.is-calm::after{animation:none;opacity:0}
+  @keyframes vindblink{0%,49%{opacity:1}50%,100%{opacity:.18}}
+  @keyframes vindpuls{
+    0%{transform:scale(.94);opacity:.9}
+    70%{transform:scale(1.55);opacity:0}
+    100%{transform:scale(1.55);opacity:0}
+  }
+  .wind-flag--sm{width:60px;height:60px;font-size:32px}
+  .wind-flag--sm::after{border-width:2px}
+  @media (prefers-reduced-motion:reduce){.wind-flag.is-calm{animation:none}}
+  .wind-chain{
+    display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+    margin-top:12px;padding:9px 12px;border-radius:9px;background:var(--surface-soft);border:1px solid var(--line)
+  }
+  .wind-chain .price{color:var(--accent);font-weight:700}
+  .wind-chain .sep{color:#aab3bb}
+  .wind-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+  .wstep{
+    font-size:10.5px;font-weight:650;text-align:center;padding:5px 2px;border-radius:6px;
+    border:1px solid var(--line);color:var(--faint);background:var(--surface-raise)
+  }
+  .wstep.is-on{background:rgba(var(--c),.12);border-color:rgba(var(--c),.55);color:var(--ink)}
+  .curve{margin-top:18px}
+  .curve svg{display:block;width:100%;height:auto}
+  .curve .grid{stroke:#e6eaee;stroke-width:1}
+  .curve .area{fill:rgba(43,95,125,.08)}
+  .curve .line{fill:none;stroke:#2b5f7d;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+  .curve .marker{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3;opacity:.7}
+  .curve .dot{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+  .curve .axis{font-size:8.5px;fill:var(--faint)}
+  .curve .mlabel{
+    font-size:10px;font-weight:700;fill:var(--accent);
+    paint-order:stroke;stroke:var(--bg);stroke-width:3;stroke-linejoin:round
+  }
+
+  /* ---------- Price chart ---------- */
+  .chart{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px;padding-top:34px}
+  .bar-col{display:flex;flex-direction:column;gap:9px}
+  .bar-area{height:190px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+  .bar{
+    width:100%;height:var(--h);min-height:4px;border-radius:7px 7px 2px 2px;
+    background:linear-gradient(180deg,#4a83a7,#2b5f7d);position:relative;
+    transition:height .5s cubic-bezier(.2,.7,.3,1)
+  }
+  .bar--high{background:linear-gradient(180deg,#c9482f,#a32c1a)}
+  .bar b{
+    position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);
+    font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap
+  }
+  .bar-zone{font-size:12px;font-weight:650;color:var(--muted);text-align:center;letter-spacing:.04em}
+  .chart-note{
+    font-size:12.5px;line-height:1.5;color:var(--muted);
+    margin-top:16px;padding-top:12px;border-top:1px solid var(--line)
+  }
+  .chart-note b{color:var(--ink)}
+
+  /* ---------- Forecast ---------- */
+  .forecast-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:30px 0 12px}
+  .forecast-head h3{font-size:1.3rem}
+  .fc{padding:18px 20px}
+  .fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .fc-day{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .fc-price{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+  .fc-price span{font-size:.42em;color:var(--muted);font-weight:600}
+  .fc-zones{display:grid;margin-top:8px}
+  .fc-zone{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+  .fc-zone:first-child{border-top:0}
+  .fc-zone .fz{font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .fc-zone .fz-price{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fc-zone .fz-price b{font-size:1.05rem}
+  .fc-zone .fz-price small{font-size:.72em;color:var(--muted);font-weight:600}
+  .fc-wind{font-size:13px;color:var(--muted);margin-top:6px}
+  .fc-high{border-color:#f0d3cb;background:linear-gradient(180deg,var(--surface-raise),var(--accent-soft))}
+  .fc-low{border-color:#cfe6da;background:linear-gradient(180deg,var(--surface-raise),var(--green-soft))}
+
+  /* ---------- Callout ---------- */
+  .callout{margin-top:16px;border-left:3px solid var(--accent);background:linear-gradient(180deg,var(--surface-raise),var(--accent-soft))}
+  .callout .kicker{margin-bottom:8px}
+  .callout-text{font-family:var(--serif);font-size:clamp(1.12rem,2.2vw,1.34rem);line-height:1.45;letter-spacing:-.005em}
+
+  /* ---------- Datacenter ---------- */
+  .dc-layout{grid-template-columns:minmax(300px,.92fr) minmax(320px,1.08fr);align-items:start}
+  .map-card{padding:16px}
+  .map{
+    position:relative;height:432px;border-radius:12px;overflow:hidden;
+    background:linear-gradient(180deg,#f9fbfc 0%,#f1f5f7 55%,#e9eef1 100%);
+    border:1px solid var(--line)
+  }
+  [data-theme="dark"] .map{
+    background:linear-gradient(180deg,#1b2129 0%,#161b21 55%,#11161b 100%)
+  }
+  .map::before{
+    content:"";position:absolute;left:47%;top:26px;bottom:26px;width:1px;
+    background:linear-gradient(180deg,#d5dee4,#aebcc5)
+  }
+  [data-theme="dark"] .map::before{background:#3a4552}
+  .map-band{
+    position:absolute;left:14px;font-size:10px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:#66707c
+  }
+  [data-theme="dark"] .map-band{color:var(--muted)}
+  .map-band--se{top:18px}
+  .map-band--de{bottom:18px}
+  .map-dot{
+    position:absolute;left:47%;transform:translate(-50%,-50%);border-radius:50%;
+    background:var(--blue);color:#fff;display:grid;place-items:center;font:700 11px/1 var(--sans);
+    box-shadow:0 0 0 4px rgba(43,95,125,.13);border:0;padding:0;cursor:pointer;
+    font-family:var(--sans);transition:box-shadow .2s,transform .2s
+  }
+  .map-dot:hover{transform:translate(-50%,-50%) scale(1.08)}
+  .map-dot.is-active{box-shadow:0 0 0 4px rgba(43,95,125,.2),0 0 0 7px rgba(43,95,125,.35)}
+  .map-dot:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .map-label{
+    position:absolute;left:calc(47% + 26px);transform:translateY(-50%);
+    width:calc(53% - 44px);font-size:12px;line-height:1.35
+  }
+  .map-label strong{display:block;font-weight:650}
+  .map-label span{color:var(--muted);font-size:11.5px}
+  .map-info{
+    margin-top:12px;padding:10px 12px;border-radius:9px;background:var(--blue-soft);
+    border:1px solid #d6e5ee;font-size:12.5px;line-height:1.5;color:var(--muted);min-height:54px
+  }
+  .map-info strong,.map-info b{color:var(--ink)}
+  .dc-list{display:flex;flex-direction:column;gap:12px}
+  .dc-card{padding:16px 18px}
+  .dc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .dc-head h4{font-size:1rem}
+  .dc-head .muted{font-size:12.5px}
+  .mw{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mw small{font-size:.55em;color:var(--muted);font-weight:600}
+  .dc-eq{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .dc-eq div{display:flex;flex-direction:column;gap:1px}
+  .dc-eq span{font-size:11px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+  .dc-eq b{font-size:1.18rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .dc-eq b small{font-size:.6em;font-weight:600;color:var(--muted)}
+  .totals{margin-top:16px;grid-template-columns:repeat(4,1fr)}
+  .totals .stat{box-shadow:none;background:var(--surface-soft)}
+  .cables{margin-top:16px}
+  .cables-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .cable-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .cable{
+    display:flex;flex-direction:column;gap:2px;padding:10px 10px 9px;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface-soft);min-width:0
+  }
+  .cable-land{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+  .cable-dir{font-size:17px;line-height:1.1;font-weight:700}
+  .cable-dir.is-ut{color:var(--accent)}
+  .cable-dir.is-in{color:var(--blue)}
+  .cable b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cable b small{font-size:.62em;font-weight:600;color:var(--muted)}
+  .cable-cap{font-size:10px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cable--none{justify-content:center}
+  .cable--none b{font-size:11.5px;font-weight:600;white-space:normal;line-height:1.3}
+  .zone-card{margin-top:4px}
+  .zone-bar{display:flex;height:56px;border-radius:10px;overflow:hidden;margin-top:18px;border:1px solid var(--line)}
+  .zone-seg{display:flex;flex-direction:column;justify-content:center;padding:0 14px;color:#fff;min-width:0;overflow:hidden;white-space:nowrap}
+  .zone-seg b{font-size:14px}
+  .zone-seg span{font-size:11.5px;opacity:.85}
+  .zone-se1{background:var(--blue)}
+  .zone-se3{background:var(--accent)}
+  .dc-table-card{margin-top:16px}
+  .dc-table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  .dc-table th,.dc-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .dc-table thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:700;white-space:nowrap}
+  .dc-table th:nth-child(4),.dc-table th:nth-child(n+5){text-align:right}
+  .dc-table td:nth-child(4),.dc-table td:nth-child(n+5){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dc-table .sum td{border-bottom:0;font-weight:700;background:var(--surface-soft)}
+  .section-sep{border:0;border-top:1px solid var(--line);margin:38px 0 30px}
+  .map-card2{margin-top:4px}
+  .map-layout{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:center;margin-top:12px}
+  .swe-map{width:100%}
+  .swe-map svg{display:block;width:100%;height:auto}
+  .map-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px;font-size:13px}
+  .map-list li{display:flex;align-items:center;gap:9px}
+  .mdot{width:9px;height:9px;border-radius:50%;flex:none}
+  .mdot.se1{background:var(--blue)}
+  .mdot.se3{background:var(--accent)}
+  .map-list b{margin-left:auto;font-variant-numeric:tabular-nums}
+  .corr{margin-top:16px}
+  .corr-chart{margin-top:10px}
+  .corr-chart svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+  .city-table{width:100%;border-collapse:collapse;font-size:13px}
+  .city-table th,.city-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .city-table thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);font-weight:700}
+  .city-table tbody th{font-weight:650;white-space:nowrap}
+  .jobs{margin-top:16px}
+  .jobs-value{font-family:var(--serif);font-size:clamp(2.2rem,5vw,2.9rem);line-height:1;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+  .jobs-value span{font-family:var(--sans);font-size:.3em;font-weight:600;color:var(--muted);letter-spacing:0}
+  .jobs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .jobs-grid div{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
+  .jobs-grid b{display:block;font-size:1.2rem;font-variant-numeric:tabular-nums}
+  .jobs-grid span{font-size:12.5px;color:var(--muted)}
+  .queue{margin-top:16px;background:linear-gradient(180deg,var(--surface-raise),var(--accent-soft));border-left:3px solid var(--accent)}
+  .queue-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .queue-head .kicker{margin-bottom:6px}
+  .queue-lead{max-width:52em;color:var(--muted);font-size:14px}
+  .queue-value{font-family:var(--serif);font-size:clamp(2.8rem,6vw,4rem);line-height:1;letter-spacing:-.03em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+  .queue-value span{font-family:var(--sans);font-size:.22em;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-left:6px}
+  .queue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .queue-grid div{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-raise)}
+  .queue-grid b{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums;margin-bottom:2px}
+  .queue-grid span{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .story{margin-top:16px}
+  .story h3{font-size:1.5rem;margin-top:4px}
+  .story-body{max-width:72ch;color:var(--muted);font-size:14.5px;line-height:1.65;margin-top:12px}
+  .story-body p + p{margin-top:10px}
+  .story-body b{color:var(--ink)}
+  .ai-cost{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
+  .ai-cost-lead{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .ai-cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ai-cost-item{background:var(--surface-raise);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .ai-cost-kind{font-size:12px;font-weight:650;color:var(--muted)}
+  .ai-cost-item b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+  .ai-cost-item b small{font-size:.5em;color:var(--muted);font-weight:600}
+  .ai-cost-item p{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .price-months,.export{margin-top:16px}
+  .table-wrap{overflow-x:auto;margin-top:14px}
+  .price-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .price-table th,.price-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  .price-table th:first-child,.price-table td:first-child{text-align:left}
+  .price-table thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);font-weight:700}
+  .price-table tbody th{font-weight:600}
+  .price-table .sum td,.price-table .sum th{border-bottom:0;font-weight:700;background:var(--surface-soft)}
+  .price-table .diff{color:var(--accent);font-weight:650}
+  .export-bars{display:grid;gap:8px;margin-top:16px}
+  .exp-row{display:grid;grid-template-columns:78px 1fr 46px 96px;gap:10px;align-items:center;font-size:13px}
+  .exp-land{font-weight:650}
+  .exp-bar{height:10px;border-radius:5px;background:var(--bar-track);overflow:hidden}
+  .exp-bar i{display:block;height:100%;background:var(--blue);border-radius:5px}
+  .exp-row.is-focus .exp-bar i{background:var(--accent)}
+  .exp-row b{text-align:right;font-variant-numeric:tabular-nums}
+  .exp-gwh{text-align:right;color:var(--faint);font-size:12px}
+  .export-notes{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px;font-size:13px;color:var(--muted)}
+  .export-notes li{position:relative;padding-left:14px;line-height:1.5}
+  .export-notes li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .export-notes b{color:var(--ink)}
+
+  /* ---------- Calculator ---------- */
+  .seg{display:flex;gap:6px;background:var(--seg-bg);border:1px solid var(--line);border-radius:12px;padding:5px}
+  .seg-btn{
+    flex:1;appearance:none;border:0;background:none;border-radius:9px;padding:10px 8px;cursor:pointer;
+    font:600 13px/1.3 var(--sans);color:var(--muted)
+  }
+  .seg-btn small{display:block;font-weight:500;font-size:11px;color:var(--faint)}
+  .seg-btn[aria-pressed="true"]{background:var(--surface-raise);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+  .seg-btn[aria-pressed="true"] small{color:var(--muted)}
+  .field{display:block;margin-top:22px}
+  .field > span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  .field b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type="range"]{
+    -webkit-appearance:none;appearance:none;width:100%;height:26px;margin:8px 0 0;background:transparent;cursor:pointer
+  }
+  input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:var(--bar-track)}
+  input[type="range"]::-moz-range-track{height:6px;border-radius:999px;background:var(--bar-track)}
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);
+    border:3px solid var(--bg);box-shadow:0 1px 5px rgba(0,0,0,.28);margin-top:-7px
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);
+    box-shadow:0 1px 5px rgba(0,0,0,.28)
+  }
+  .result{margin-top:24px;padding:20px 22px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--line)}
+  .result .lbl{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .result .big{font-size:clamp(2.4rem,6vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .result .big small{font-size:.34em;font-weight:600;color:var(--muted);letter-spacing:0}
+  .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .mini-grid div{display:flex;flex-direction:column}
+  .mini-grid span{font-size:11px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .mini-grid b{font-size:15px;font-variant-numeric:tabular-nums}
+  .cmp{margin-top:14px;font-size:13.5px;color:var(--accent-dark);background:var(--accent-soft);border-radius:9px;padding:9px 12px}
+  .cmp:empty{display:none}
+
+  .stack{display:flex;flex-direction:column;gap:16px}
+  .bill-bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:18px;background:var(--bar-track)}
+  .bill-bar i{display:block;height:100%}
+  .legend{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px;font-size:13px}
+  .legend li{display:flex;align-items:center;gap:9px;color:var(--muted)}
+  .legend .sw{width:10px;height:10px;border-radius:3px;flex:none}
+  .legend b{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+  .legend li.is-total{border-top:1px solid var(--line);padding-top:7px}
+  .legend li.is-total .sw{background:transparent}
+
+  /* ---------- Kommun ---------- */
+  .search{
+    width:100%;padding:11px 14px;border:1px solid var(--line-strong);border-radius:10px;
+    font:15px/1.4 var(--sans);background:var(--surface-raise);color:var(--ink);margin-bottom:14px
+  }
+  .search::placeholder{color:#98a1ab}
+  .kommun-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+  .kommun-btn{
+    appearance:none;text-align:left;background:none;border:1px solid transparent;border-radius:10px;
+    padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font:600 14px/1.3 var(--sans);color:var(--ink)
+  }
+  .kommun-btn:hover{background:var(--hover-soft)}
+  .kommun-btn[aria-pressed="true"]{background:var(--blue-soft);border-color:#cfe0ea}
+  .kommun-btn span{font-weight:500;font-size:12px;color:var(--muted)}
+  .empty{font-size:13px;color:var(--muted);padding:8px 2px}
+  .muni-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+  .muni-head h3{font-size:1.5rem}
+  .muni-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+  .muni-grid div{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface-soft)}
+  .muni-grid dt{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .muni-grid dd{margin:2px 0 0;font-size:1.13rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .muni-grid dd small{font-size:.62em;font-weight:600;color:var(--muted)}
+  .muni-note{font-size:13px;color:var(--muted);margin-top:14px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;appearance:none;border:0;cursor:pointer;
+    background:var(--inverse-bg);color:var(--inverse-ink);border-radius:10px;padding:11px 16px;margin-top:16px;
+    font:600 14px/1 var(--sans);transition:background .2s
+  }
+  .btn:hover{background:#000}
+  [data-theme="dark"] .btn:hover{background:#0b0e11}
+  .btn svg{width:15px;height:15px;flex:none}
+  .btn:active{transform:translateY(1px)}
+
+  /* ---------- Method & footer ---------- */
+  .method{margin-top:46px;border-top:1px solid var(--line);padding-top:8px}
+  details{border-bottom:1px solid var(--line)}
+  summary{
+    cursor:pointer;list-style:none;padding:15px 0;display:flex;justify-content:space-between;align-items:center;
+    font-weight:650;font-size:14.5px;gap:12px
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:18px;color:var(--muted);line-height:1}
+  details[open] summary::after{content:"–"}
+  details .inner{padding:0 0 18px;max-width:70ch;color:var(--muted);font-size:14px}
+  details .inner p + p{margin-top:9px}
+  details .inner ul{margin:9px 0 0;padding-left:20px}
+  details .inner li{margin-bottom:5px}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:28px 0 46px;background:var(--card)}
+  .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start}
+  footer p{font-size:13px;color:var(--muted);max-width:52ch}
+  footer .fine{font-size:11.5px;color:var(--faint);margin-top:10px;max-width:62ch}
+  .footer-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:60;
+    background:var(--inverse-bg);color:var(--inverse-ink);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
+    box-shadow:0 10px 30px -8px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+    transition:opacity .22s,transform .22s;max-width:calc(100vw - 32px);text-align:center
+  }
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+  .toast.is-err{background:#8c2718 !important;color:#ffffff !important}
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .cols-2,.dc-layout{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr;gap:22px}
+    .behov{grid-template-columns:1fr;gap:14px}
+    .record{max-width:440px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .map{height:340px}
+    .cable-grid{grid-template-columns:repeat(4,1fr)}
+    .totals{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    .wrap{padding:0 16px}
+    .hero{padding-top:38px}
+    .cols-3{grid-template-columns:1fr}
+    .behov-list{grid-template-columns:1fr}
+    .stat-row{grid-template-columns:1fr}
+    .stat-row .stat:last-child{grid-column:auto}
+    .card{padding:18px}
+    .bar-area{height:128px}
+    .chart{padding-top:30px;gap:6px}
+    .bar b{font-size:11.5px}
+    .map{height:300px}
+    .map-label{width:calc(53% - 34px);left:calc(47% + 20px)}
+    .muni-grid{grid-template-columns:1fr 1fr}
+    .mini-grid{grid-template-columns:1fr 1fr}
+    .header-row{min-height:60px}
+    .proto{font-size:10.5px;padding:4px 8px}
+    .brand-text small{display:none}
+    .record{max-width:100%;padding:18px 20px}
+    .record-value{font-size:2.9rem}
+    .cable-grid{grid-template-columns:repeat(2,1fr)}
+    .queue-grid{grid-template-columns:1fr}
+    .map-layout{grid-template-columns:1fr;justify-items:center}
+    .swe-map{max-width:240px}
+    .map-legend{width:100%}
+    .jobs-grid{grid-template-columns:1fr}
+    .ai-cost-grid{grid-template-columns:1fr}
+    .exp-row{grid-template-columns:64px 1fr 38px 78px;font-size:12px}
+    .dc-eq b{font-size:1rem}
+  }
+  @media (max-width:560px){
+    .tab-num{display:none}
+    .tab{font-size:12.5px;margin-right:10px;padding:14px 1px 12px;letter-spacing:-.01em}
+  }
+  .kommun-grid{align-items:start}
+  #panel-kalkyl .grid{align-items:start}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+
+  @media print {
+    .skip-link, .tabs-wrap, .toast, .theme-toggle, .retry-btn, .debate, .news-ticker-wrap, dialog.debatt { display: none !important; }
+    .wind-flag::after { animation: none !important; }
+    .wind-flag.is-calm { animation: none !important; }
+    body { background: #fff; color: #000; }
+    .card, .stat, .record, .queue, .callout {
+      box-shadow: none !important;
+      border: 1px solid #ccc !important;
+      break-inside: avoid;
+      background: #fff !important;
+    }
+    .record, .record * { color: #000 !important; }
+    .record-src a { color: #000 !important; }
+    .zone-seg { background: #e5e5e5 !important; color: #000 !important; }
+    .map-info { background: #fff !important; }
+    a { color: #000; text-decoration: underline; }
+    .bar { background: #ccc !important; }
+    .bar--high { background: #999 !important; }
+    /* Visa alla paneler vid utskrift */
+    .panel[hidden]{display:block !important}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+<noscript>
+  <div style="max-width:1120px;margin:0 auto;padding:16px 22px;background:#fbf1dd;border:1px solid #efdcb4;border-radius:12px;color:#8a5a06;font:600 14px/1.5 system-ui,sans-serif">
+    Kraftkollen behöver JavaScript för att visa live-vinddata, live-priser och kalkylator. Nedan visas senast kända värden (27 november 2026, 16:15).
+    <ul style="margin:8px 0 0;padding-left:20px;font-weight:400">
+      <li>Elpriser: SE1 157, SE2 142, SE3 373, SE4 418 öre/kWh</li>
+      <li>Vind: 7,4 m/s (norra Tyskland &amp; Jylland) ≈ 38 % av vindkraftverkets effekt just nu</li>
+      <li>Pizzaugn: SE1 2 826 kr/mån, SE2 2 556, SE3 6 714, SE4 7 524 kr/mån (1 800 kWh)</li>
+    </ul>
+    Aktivera JavaScript i din webbläsare för uppdaterade värden.
+  </div>
+</noscript>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Kraftkollen, till toppen">
+      <img class="brand-mark" src="tiger-wide.png" alt="" width="48" height="31" />
+      <span class="brand-text">
+        <strong>Kraftkollen</strong>
+        <small>Vem betalar elnotan?</small>
+      </span>
+    </a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Byt till mörkt läge" aria-pressed="false" title="Byt till mörkt läge">
+      <span class="theme-icon" aria-hidden="true">🌙</span>
+      <span class="theme-text">Mörkt läge</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="debate wrap" aria-labelledby="debate-rubrik">
+    <div class="debate-card">
+      <div class="debate-brand">
+        <img src="tiger-wide.png" alt="Kraftkollen" width="150" height="94" />
+        <span class="debate-motto">En svensk tiger inte!!!</span>
+      </div>
+      <div class="debate-body">
+        <p class="debate-kicker">Debatt · Kraftkollen tycker</p>
+        <h2 id="debate-rubrik">Har den gröna omställningen orsakat en del av den rådande situationen?</h2>
+        <button class="debate-cta" type="button" id="debateOpen" aria-haspopup="dialog" aria-controls="debattDialog">Läs vidare…</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero wrap" id="top" aria-labelledby="huvudrubrik">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Elpriser · Sverige &amp; norra Tyskland</p>
+        <h1 id="huvudrubrik">Vem betalar elnotan?</h1>
+        <p class="lead">När det blåser lite i Tyskland och Danmark blir elen dyrare i södra Sverige. När ett kärnkraftverk går ner i Finland kan elen bli dyrare i norra Sverige.</p>
+        <p class="sublead">Livepriser på el och vind, och hur utlandskablar och datacenter påverkar din elnota.</p>
+      </div>
+      <div class="record" role="group" aria-label="Rekordpris i elområde SE4">
+        <p class="record-kicker">Rekord · SE4 · 2026</p>
+        <p class="record-value">8,98 <span>kr/kWh</span></p>
+        <p class="record-date">14 september 2026 · kl 19:30</p>
+        <p class="record-note">Nästan nio kronor kilowattimmen. Det högsta priset i SE4 hittills i år, en septemberkväll i södra Sverige.</p>
+        <p class="record-src">Källa: <a href="https://www.elbruk.se/elpris-historik-2026" rel="noopener">Nord Pool-data via Elbruk</a> · exkl. skatt och moms</p>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <span class="stat-label">Vind, norra Tyskland &amp; Jylland just nu</span>
+        <div class="stat-value">
+          <b><span id="statVind">7,4</span> <small>m/s</small></b>
+          <span class="wind-flag wind-flag--sm" id="vindFlagStat" aria-hidden="true">!</span>
+        </div>
+        <span class="stat-note" id="statVindNote">≈ 38 % av vindkraftverkets effekt just nu</span>
+      </div>
+      <div class="stat stat--pizza">
+        <span class="stat-label">Pizzaugn · 6 kW · 10 h/dygn</span>
+        <div class="pizza-zone">
+          <span class="pz">SE1</span>
+          <span class="pz-price">nu <b><span id="pizzPrisSE1">157</span></b> <small>öre</small></span>
+          <span class="pz-cost">= <b><span id="pizzKostSE1">2 826</span></b> kr/mån</span>
+        </div>
+        <div class="pizza-zone">
+          <span class="pz">SE2</span>
+          <span class="pz-price">nu <b><span id="pizzPrisSE2">142</span></b> <small>öre</small></span>
+          <span class="pz-cost">= <b><span id="pizzKostSE2">2 556</span></b> kr/mån</span>
+        </div>
+        <span class="stat-note">1 800 kWh/mån</span>
+      </div>
+      <div class="stat stat--pizza">
+        <span class="stat-label">Pizzaugn · 6 kW · 10 h/dygn</span>
+        <div class="pizza-zone">
+          <span class="pz">SE3</span>
+          <span class="pz-price">nu <b><span id="pizzPrisSE3">373</span></b> <small>öre</small></span>
+          <span class="pz-cost">= <b><span id="pizzKostSE3">6 714</span></b> kr/mån</span>
+        </div>
+        <div class="pizza-zone">
+          <span class="pz">SE4</span>
+          <span class="pz-price">nu <b><span id="pizzPrisSE4">418</span></b> <small>öre</small></span>
+          <span class="pz-cost">= <b><span id="pizzKostSE4">7 524</span></b> kr/mån</span>
+        </div>
+        <span class="stat-note">1 800 kWh/mån</span>
+      </div>
+    </div>
+    <p class="updated" id="uppdaterad" role="status" aria-live="polite"><span id="uppdateradTid">Uppdaterad 27 november 2026, 16:15</span> · <span class="testflag" id="datastatus">senast kända värden</span> <button class="retry-btn" id="retryBtn" hidden aria-label="Försök hämta live-data igen" title="Försök hämta live-data igen">Uppdatera</button></p>
+
+    <div class="forecast-head">
+      <h3>3-dagars prisöverblick</h3>
+      <span class="tag">Dygnsmedel · dag 3 vindprognos</span>
+    </div>
+    <div class="grid cols-3" id="prognos"></div>
+
+    <article class="card behov" aria-labelledby="behov-rubrik">
+      <div class="behov-head">
+        <p class="kicker">Varför nu</p>
+        <h2 id="behov-rubrik">Varför ökar elbehovet i Sverige?</h2>
+      </div>
+      <ul class="behov-list">
+        <li><b>Industrins omställning:</b> Stål-, kemi- och batteriindustrin byter kol och olja mot fossilfri el (över 14 600 MW i anslutningskö).</li>
+        <li><b>Datacenter och AI:</b> Nya serverhallar kräver jämn el dygnet runt. Över 7 300 MW står i kö (främst i SE3) och kan stå för &gt;8 % av Sveriges elanvändning till 2035.</li>
+        <li><b>Transporter:</b> Elbilar, lastbilar och laddinfrastruktur flyttar energibehov från bränslepumpen till elnätet.</li>
+        <li><b>Värmepumpar &amp; uppvärmning:</b> Gör elsystemet extra känsligt för kalla vinterdagar.</li>
+      </ul>
+      <p class="behov-src">Källor: <a href="https://www.svk.se/" rel="noopener">Svenska kraftnät</a> (2026), <a href="https://www.ri.se/" rel="noopener">RISE</a>, <a href="https://www.ey.com/sv_se" rel="noopener">EY Sverige</a> (2026).</p>
+    </article>
+
+    <div class="news-ticker-wrap">
+      <section class="news-ticker" aria-label="Nyheter om elpriset">
+        <div class="news-ticker__label">Nyheter</div>
+        <div class="news-ticker__viewport">
+          <ul class="news-ticker__track">
+              <li><a href="https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=4ed6c19d1d821785af0f791f933c3216" target="_blank" rel="noopener" title="SVT Nyheter, 4 december 2026">Elbilspremien ska breddas</a></li>
+              <li><a href="https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen/" target="_blank" rel="noopener" title="Svenska kraftnät, 3 december 2026">Besked om nya stora elanslutningar pausas för att värna elförsörjningen</a></li>
+              <li><a href="https://www.sverigesradio.se/artikel/elpriset-i-elomrade-4-slar-mot-bagerier-och-restauranger" target="_blank" rel="noopener" title="Sveriges Radio">Elpriset i elområde 4 slår mot bagerier och restauranger</a></li>
+              <li><a href="https://bjarenu.se/bjare/skaane-slaar-larm-om-elpriserna-fullstandigt-oacceptabelt/9912" target="_blank" rel="noopener" title="bjarenu.se">Skåne slår larm om elpriserna: Fullständigt oacceptabelt</a></li>
+              <li><a href="https://www.expressen.se/nyheter/sverige/extrema-prisskillnaderna-99-ganger-dyrare-el-i-soder/" target="_blank" rel="noopener" title="Expressen">Extrema prisskillnaderna: 99 gånger dyrare el i söder</a></li>
+              <li><a href="https://efn.se/pengarna-skulle-losa-elkrisen-laggs-pa-hog" target="_blank" rel="noopener" title="EFN, 3 december 2026">Pengarna skulle lösa elkrisen: läggs på hög</a></li>
+              <li aria-hidden="true"><a href="https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=4ed6c19d1d821785af0f791f933c3216" target="_blank" rel="noopener" tabindex="-1" title="SVT Nyheter, 4 december 2026">Elbilspremien ska breddas</a></li>
+              <li aria-hidden="true"><a href="https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen/" target="_blank" rel="noopener" tabindex="-1" title="Svenska kraftnät, 3 december 2026">Besked om nya stora elanslutningar pausas för att värna elförsörjningen</a></li>
+              <li aria-hidden="true"><a href="https://www.sverigesradio.se/artikel/elpriset-i-elomrade-4-slar-mot-bagerier-och-restauranger" target="_blank" rel="noopener" tabindex="-1" title="Sveriges Radio">Elpriset i elområde 4 slår mot bagerier och restauranger</a></li>
+              <li aria-hidden="true"><a href="https://bjarenu.se/bjare/skaane-slaar-larm-om-elpriserna-fullstandigt-oacceptabelt/9912" target="_blank" rel="noopener" tabindex="-1" title="bjarenu.se">Skåne slår larm om elpriserna: Fullständigt oacceptabelt</a></li>
+              <li aria-hidden="true"><a href="https://www.expressen.se/nyheter/sverige/extrema-prisskillnaderna-99-ganger-dyrare-el-i-soder/" target="_blank" rel="noopener" tabindex="-1" title="Expressen">Extrema prisskillnaderna: 99 gånger dyrare el i söder</a></li>
+              <li aria-hidden="true"><a href="https://efn.se/pengarna-skulle-losa-elkrisen-laggs-pa-hog" target="_blank" rel="noopener" tabindex="-1" title="EFN, 3 december 2026">Pengarna skulle lösa elkrisen: läggs på hög</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <div class="tabs-wrap">
+    <div class="wrap tabs" role="tablist" aria-label="Verktyg">
+      <button class="tab" role="tab" id="tab-pris" aria-controls="panel-pris" aria-selected="true" tabindex="0"><span class="tab-num" aria-hidden="true">01</span>Vind &amp; pris</button>
+      <button class="tab" role="tab" id="tab-datacenter" aria-controls="panel-datacenter" aria-selected="false" tabindex="-1"><span class="tab-num" aria-hidden="true">02</span>Datacenter &amp; kommun</button>
+      <button class="tab" role="tab" id="tab-kalkyl" aria-controls="panel-kalkyl" aria-selected="false" tabindex="-1"><span class="tab-num" aria-hidden="true">03</span>Kalkylator</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ================= 01 VIND & PRIS ================= -->
+    <section class="panel" id="panel-pris" role="tabpanel" aria-labelledby="tab-pris" tabindex="0">
+      <header class="panel-head">
+        <h2>Vind- &amp; prisradar</h2>
+        <p class="panel-lead">Vind och pris hänger ihop. Så ser läget ut just nu.</p>
+      </header>
+
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Vind i norra Tyskland &amp; Jylland just nu</h3>
+          <p class="muted small" id="vindKalla">Schleswig-Holstein &amp; Jylland · hämtas live</p>
+          <div class="wind-hero">
+            <p class="big-num"><span id="vindMs">7,4</span> <span>m/s</span></p>
+            <div class="wind-flag" id="vindFlag" aria-hidden="true">!</div>
+          </div>
+          <p class="small"><span class="pill pill--amber" id="vindPill">Svag vind</span> <span class="muted" id="vindNote">≈ 38 % av vindkraftverkets effekt just nu.</span></p>
+          <div class="wind-chain" id="vindKedja"></div>
+          <div class="wind-steps" id="vindSteg" role="img" aria-label="Vindstyrka i fyra steg."></div>
+          <div class="curve" id="vindkurva"></div>
+          <p class="footnote">Effektkurva: 0 % under 4 m/s · 10–30 % vid 5–7 m/s · 50–80 % vid 8–10 m/s · full effekt först vid 11–14 m/s (Vattenfall). Vinddata: DWD ICON via Open-Meteo · SMHI.</p>
+        </article>
+
+        <article class="card">
+          <h3>Spotpris per elområde just nu</h3>
+          <p class="muted small">öre/kWh just nu · exkl. moms, skatt och nätavgift</p>
+          <div class="chart" id="prisChart" role="group" aria-label="Spotpris per elområde i öre per kilowattimme"></div>
+          <p class="chart-note"><b>Varför?</b> Södra Sverige är sammankopplat med kontinenten. När Tyskland betalar mer följer SE4 med, norra Sverige påverkas mindre.</p>
+          <p class="footnote">Källa: ENTSO-E via <a href="https://www.elprisetjustnu.se/" rel="noopener">elprisetjustnu.se</a>. SE4 är just nu <b id="prisRatio">2,7 gånger</b> dyrare än SE1.</p>
+        </article>
+      </div>
+
+      <article class="card callout">
+        <p class="kicker">Redaktionell slutsats</p>
+        <p class="callout-text">När vinden mojnar i Danmark och Tyskland, eller ett kärnkraftsverk går ner, stiger priset i södra Sverige, trots att svensk produktion inte har ändrats. Elkostnaden för att driva en pizzaugn 10 timmar per dygn är just nu <b><span id="calloutPct">…</span> % högre i SE4 än i SE1</b> (<a href="https://www.elprisetjustnu.se/" rel="noopener">elprisetjustnu.se</a>). Det är ingen naturlag. Det är en nota som någon betalar.</p>
+      </article>
+
+      <article class="card corr">
+        <div class="cables-head">
+          <div>
+            <h3>90 dagar: vind och pris</h3>
+            <p class="muted small">Dagligt medelpris i SE4 mot daglig medelvind i norra Tyskland och Danmark, 17 augusti till 14 november 2026.</p>
+          </div>
+          <span class="tag">r = -0,60</span>
+        </div>
+        <div class="corr-chart"><svg viewBox="0 0 560 300" role="img" aria-label="Spridningsdiagram över 90 dagar: daglig medelvind i norra Tyskland och Danmark på 100 meters höjd mot dagligt medelpris i SE4. Sambandet är negativt, r = -0,60."><title>Spridningsdiagram: vind mot SE4-pris</title><rect width="560" height="300" fill="#ffffff"/><line x1="48" y1="262.0" x2="544" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="40" y="265.0" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">0</text><line x1="48" y1="211.2" x2="544" y2="211.2" stroke="#e6eaee" stroke-width="1"/><text x="40" y="214.2" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">100</text><line x1="48" y1="160.3" x2="544" y2="160.3" stroke="#e6eaee" stroke-width="1"/><text x="40" y="163.3" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">200</text><line x1="48" y1="109.5" x2="544" y2="109.5" stroke="#e6eaee" stroke-width="1"/><text x="40" y="112.5" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">300</text><line x1="48" y1="58.7" x2="544" y2="58.7" stroke="#e6eaee" stroke-width="1"/><text x="40" y="61.7" text-anchor="end" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">400</text><line x1="48.0" y1="18" x2="48.0" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="48.0" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">0</text><line x1="118.9" y1="18" x2="118.9" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="118.9" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">2</text><line x1="189.7" y1="18" x2="189.7" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="189.7" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">4</text><line x1="260.6" y1="18" x2="260.6" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="260.6" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">6</text><line x1="331.4" y1="18" x2="331.4" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="331.4" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">8</text><line x1="402.3" y1="18" x2="402.3" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="402.3" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">10</text><line x1="473.1" y1="18" x2="473.1" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="473.1" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">12</text><line x1="544.0" y1="18" x2="544.0" y2="262.0" stroke="#e6eaee" stroke-width="1"/><text x="544.0" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">14</text><text x="296.0" y="297" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">Vind i norra Tyskland och Danmark (m/s, 100 m, dygnsmedel)</text><text x="14" y="140.0" transform="rotate(-90 14 140.0)" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#6f7884">SE4 (öre/kWh, dygnsmedel)</text><line x1="48.0" y1="87.4" x2="512.7" y2="262.0" stroke="#2b5f7d" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/><circle cx="276.4" cy="184.7" r="2.6" fill="#b33724" opacity=".55"/><circle cx="189.1" cy="170.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="293.5" cy="170.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="200.9" cy="181.9" r="2.6" fill="#b33724" opacity=".55"/><circle cx="240.8" cy="185.9" r="2.6" fill="#b33724" opacity=".55"/><circle cx="343.3" cy="222.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="340.4" cy="245.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="186.5" cy="200.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="229.9" cy="184.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="326.4" cy="182.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="394.8" cy="200.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="316.4" cy="237.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="345.6" cy="243.7" r="2.6" fill="#b33724" opacity=".55"/><circle cx="300.4" cy="237.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="240.4" cy="207.9" r="2.6" fill="#b33724" opacity=".55"/><circle cx="277.5" cy="183.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="287.0" cy="211.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="333.5" cy="211.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="353.7" cy="219.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="425.6" cy="251.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="311.0" cy="222.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="306.0" cy="192.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="267.3" cy="213.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="273.6" cy="194.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="269.9" cy="211.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="288.6" cy="187.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="267.9" cy="230.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="261.0" cy="201.6" r="2.6" fill="#b33724" opacity=".55"/><circle cx="224.4" cy="107.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="331.0" cy="177.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="297.6" cy="223.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="329.9" cy="216.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="361.5" cy="239.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="449.4" cy="259.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="423.1" cy="256.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="390.4" cy="223.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="183.7" cy="142.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="245.9" cy="158.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="352.1" cy="172.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="248.8" cy="164.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="227.7" cy="216.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="348.4" cy="205.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="217.7" cy="184.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="318.8" cy="168.7" r="2.6" fill="#b33724" opacity=".55"/><circle cx="387.7" cy="183.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="317.7" cy="170.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="199.3" cy="169.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="271.8" cy="189.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="242.3" cy="193.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="393.0" cy="212.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="212.9" cy="211.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="231.9" cy="151.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="336.5" cy="187.7" r="2.6" fill="#b33724" opacity=".55"/><circle cx="341.8" cy="239.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="322.7" cy="234.7" r="2.6" fill="#b33724" opacity=".55"/><circle cx="269.6" cy="194.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="169.3" cy="160.9" r="2.6" fill="#b33724" opacity=".55"/><circle cx="392.9" cy="176.6" r="2.6" fill="#b33724" opacity=".55"/><circle cx="350.1" cy="193.9" r="2.6" fill="#b33724" opacity=".55"/><circle cx="350.1" cy="164.0" r="2.6" fill="#b33724" opacity=".55"/><circle cx="296.5" cy="159.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="332.4" cy="186.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="364.3" cy="178.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="297.4" cy="144.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="314.7" cy="160.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="270.7" cy="181.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="350.6" cy="186.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="336.7" cy="178.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="421.2" cy="247.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="540.2" cy="257.6" r="2.6" fill="#b33724" opacity=".55"/><circle cx="419.9" cy="222.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="409.6" cy="223.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="293.9" cy="137.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="226.8" cy="93.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="202.1" cy="120.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="155.0" cy="123.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="191.6" cy="125.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="252.4" cy="99.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="264.9" cy="108.2" r="2.6" fill="#b33724" opacity=".55"/><circle cx="204.3" cy="102.1" r="2.6" fill="#b33724" opacity=".55"/><circle cx="173.2" cy="126.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="226.3" cy="99.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="244.3" cy="108.8" r="2.6" fill="#b33724" opacity=".55"/><circle cx="231.1" cy="110.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="220.9" cy="43.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="206.0" cy="36.4" r="2.6" fill="#b33724" opacity=".55"/><circle cx="198.3" cy="81.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="383.9" cy="149.3" r="2.6" fill="#b33724" opacity=".55"/><circle cx="424.0" cy="179.5" r="2.6" fill="#b33724" opacity=".55"/><circle cx="347.9" cy="170.6" r="2.6" fill="#b33724" opacity=".55"/><text x="56" y="34" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#b33724">r = -0,60</text></svg></div>
+        <p class="footnote">Negativt samband: när vinden avtar stiger priset. Korrelationen är tydlig men inte ensam förklarande. Vinden är dygnsmedel på 100 meters höjd vid två punkter, en i Schleswig-Holstein och en i Jylland. Data: elprisetjustnu.se (Nord Pool) och Open-Meteo historik (ERA5), 90 dygn.</p>
+      </article>
+
+      <p class="footnote">Priserna för i dag och i morgon är fastställda av Nord Pool och visas som dygnsmedel. För dag 3 visas bara vindprognos, priset fastställs först i morgon.</p>
+
+      <article class="card price-months">
+        <div class="cables-head">
+          <div>
+            <h3>Månadspriser i SE4 2026</h3>
+            <p class="muted small">Månadsmedel, öre/kWh exkl. moms och skatt.</p>
+          </div>
+          <span class="tag">Energimarknadsbyrån</span>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Månadspriser i SE4 och SE1 2026">
+          <table class="price-table">
+            <caption class="sr-only">Månadspriser i elområde SE4 jämfört med SE1 2026</caption>
+            <thead>
+              <tr><th scope="col">Månad</th><th scope="col">SE4</th><th scope="col">SE1</th><th scope="col">Skillnad</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Januari</th><td>113,0</td><td>93,9</td><td class="diff">+19,1</td></tr>
+              <tr><th scope="row">Februari</th><td>113,3</td><td>98,5</td><td class="diff">+14,8</td></tr>
+              <tr><th scope="row">Mars</th><td>84,6</td><td>22,8</td><td class="diff">+61,8</td></tr>
+              <tr><th scope="row">April</th><td>66,6</td><td>26,9</td><td class="diff">+39,7</td></tr>
+              <tr><th scope="row">Maj</th><td>94,7</td><td>53,3</td><td class="diff">+41,4</td></tr>
+              <tr><th scope="row">Juni</th><td>103,7</td><td>44,8</td><td class="diff">+58,9</td></tr>
+              <tr><th scope="row">Juli</th><td>86,4</td><td>17,3</td><td class="diff">+69,1</td></tr>
+              <tr><th scope="row">Augusti</th><td>80,5</td><td>44,2</td><td class="diff">+36,3</td></tr>
+              <tr><th scope="row">September</th><td>120,2</td><td>46,0</td><td class="diff">+74,2</td></tr>
+              <tr><th scope="row">Oktober</th><td>156,7</td><td>30,4</td><td class="diff">+126,3</td></tr>
+              <tr class="sum"><th scope="row">Genomsnitt av månadsmedel</th><td>102,0</td><td>47,8</td><td class="diff">+54,2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">SE4 har legat över SE1 varje månad. I juni låg SE3 på 78,0 öre och i oktober på 82,0. Genomsnittet är ett enkelt medel av de tio månadsmedlen. Källor: Energimarknadsbyrån och Nord Pool via Elbruk.</p>
+      </article>
+
+      <article class="card export">
+        <div class="cables-head">
+          <div>
+            <h3>Vart går elen?</h3>
+            <p class="muted small">Bruttoexport per land, oktober 2025 till september 2026.</p>
+          </div>
+          <span class="tag">SCB</span>
+        </div>
+        <div class="export-bars" id="exportBars"></div>
+        <ul class="export-notes">
+          <li><b>Finland:</b> när Finland drar mycket el kan priset i norra Sverige lyftas. Det är en förklaring till att SE1 och SE2 inte alltid ligger kvar på historiskt låga nivåer.</li>
+          <li><b>Tyskland och Danmark:</b> prissättningen styrs i hög grad av väder, särskilt vindbrist.</li>
+          <li><b>Polen och Litauen:</b> här handlar det mer om prisskillnader och en strukturell bristsituation i Östeuropa och Baltikum.</li>
+        </ul>
+        <p class="footnote">Tyskland står för 3 procent av exporten. Den direkta kabeln är alltså liten. Om prissmittan ändå kommer från Tyskland går den i så fall via Danmark, Polen och den kontinentala marknaden. Det kräver timdata över priser och flöden att avgöra. Statistiken är nationell och kan inte delas upp per elområde. Läsningen ovan är en tolkning av mönstret, inte en slutsats som följer av volymerna.</p>
+      </article>
+    </section>
+
+    <!-- ================= 02 DATACENTER & KOMMUN ================= -->
+    <section class="panel" id="panel-datacenter" role="tabpanel" aria-labelledby="tab-datacenter" tabindex="0" hidden>
+      <header class="panel-head">
+        <h2>Datacenter i Sverige</h2>
+        <p class="panel-lead">Varje megawatt är någon annans elnota. Här är sex anläggningar, och vad deras effekt motsvarar i pizzerior, villor och bagerier.</p>
+      </header>
+
+      <article class="card map-card2">
+        <div class="cables-head">
+          <div>
+            <h3>Var ligger anläggningarna?</h3>
+            <p class="muted small">Prickarnas storlek motsvarar effekt. Fem av sex ligger i SE3.</p>
+          </div>
+          <span class="tag">6 anläggningar</span>
+        </div>
+        <div class="map-layout">
+          <div class="swe-map"><svg viewBox="0 0 260 460" role="img" aria-label="Stiliserad karta över Sverige med sex datacenter: Luleå, Eskilstuna, Falun, Stockholm, Göteborg och Västsverige. Prickarnas storlek motsvarar effekt."><title>Karta över datacenter i Sverige</title><rect width="260" height="460" fill="#f4f8fa" rx="10"/><path d="M197.7 140.6L183.8 164.6L186.0 185.2L163.2 211.5L135.5 238.9L125.0 282.0L135.3 302.9L149.0 319.0L135.8 350.9L120.9 357.4L115.4 402.7L107.2 427.1L89.8 424.6L81.7 444.8L65.1 446.0L60.5 421.8L48.5 392.0L37.6 353.6L43.9 337.5L55.9 317.9L60.6 283.4L51.5 268.2L50.6 227.0L59.9 196.7L74.1 197.2L79.1 184.2L73.9 172.7L96.2 124.0L110.5 83.7L120.0 56.9L133.8 57.0L137.6 35.4L164.6 41.7L166.7 15.7L175.6 14.0L194.8 33.5L217.2 59.9L217.5 116.8L222.4 130.7L197.7 140.6ZM124.2 393.5L126.3 395.1L115.1 425.1L114.2 415.4L124.2 393.5ZM157.2 378.2L149.2 386.4L149.5 392.0L152.0 392.0L151.3 393.9L147.6 395.7L147.9 398.3L144.3 400.4L142.3 405.7L139.2 406.6L140.4 400.9L138.7 396.7L139.9 393.3L139.0 389.3L147.1 379.0L152.6 378.6L153.5 377.2L157.4 377.1L157.2 378.2ZM178.5 204.6L181.7 204.4L180.3 208.1L178.2 212.5L176.3 212.1L178.1 208.2L177.8 206.0L178.5 204.6Z" fill="#e8eff3" stroke="#b7c8d2" stroke-width="1"/><circle cx="197.3" cy="145.4" r="13.0" fill="#2b5f7d" stroke="#fff" stroke-width="1.6"><title>Luleå: 120 MW</title></circle><circle cx="116.3" cy="339.3" r="12.1" fill="#b33724" stroke="#fff" stroke-width="1.6"><title>Eskilstuna: 100 MW</title></circle><circle cx="103.7" cy="303.7" r="10.1" fill="#b33724" stroke="#fff" stroke-width="1.6"><title>Falun: 60 MW</title></circle><circle cx="138.7" cy="340.4" r="7.1" fill="#b33724" stroke="#fff" stroke-width="1.6"><title>Stockholm: 20 MW</title></circle><circle cx="51.2" cy="384.9" r="5.6" fill="#b33724" stroke="#fff" stroke-width="1.6"><title>Göteborg: 8 MW</title></circle><circle cx="65.2" cy="381.1" r="4.6" fill="#b33724" stroke="#fff" stroke-width="1.6"><title>Västsverige: 3 MW</title></circle></svg></div>
+          <div class="map-legend">
+            <div class="zone-bar" role="img" aria-label="SE1 120 megawatt och SE3 191 megawatt">
+              <div class="zone-seg zone-se1" style="width:38.6%"><b>SE1</b><span>120 MW</span></div>
+              <div class="zone-seg zone-se3" style="width:61.4%"><b>SE3</b><span>191 MW</span></div>
+            </div>
+            <ul class="map-list">
+              <li><span class="mdot se1"></span>Meta, Luleå<b>120 MW</b></li>
+              <li><span class="mdot se3"></span>AWS, Eskilstuna<b>100 MW</b></li>
+              <li><span class="mdot se3"></span>EcoDataCenter, Falun<b>60 MW</b></li>
+              <li><span class="mdot se3"></span>Conapto, Stockholm<b>20 MW</b></li>
+              <li><span class="mdot se3"></span>Telia, Göteborg<b>8 MW</b></li>
+              <li><span class="mdot se3"></span>Kommunal hall, Västsverige<b>3 MW</b></li>
+            </ul>
+            <p class="footnote">Stiliserad karta, inte exakt geografisk. Urvalet är exempel och ska verifieras mot operatörerna.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card dc-table-card">
+        <div class="cables-head">
+          <div>
+            <h3>Anläggningar i urvalet</h3>
+            <p class="muted small">Uppskattad effekt och motsvarande antal villor, bagerier och pizzerior.</p>
+          </div>
+          <span class="tag">Exempel</span>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Datacenter i Sverige med uppskattad effekt">
+          <table class="dc-table">
+            <caption class="sr-only">Datacenter i Sverige med uppskattad effekt</caption>
+            <thead>
+              <tr><th scope="col">Anläggning</th><th scope="col">Ort &amp; elområde</th><th scope="col">Typ av drift</th><th scope="col">Effekt</th><th scope="col">≈ villor</th><th scope="col">≈ bagerier</th><th scope="col">≈ pizzerior</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Meta</td><td>Luleå (SE1)</td><td>Hyperscale, moln &amp; AI</td><td>120 MW</td><td>52 560</td><td>7 008</td><td>35 040</td></tr>
+              <tr><td>AWS (Amazon)</td><td>Eskilstuna (SE3)</td><td>Hyperscale, molnregion</td><td>100 MW</td><td>43 800</td><td>5 840</td><td>29 200</td></tr>
+              <tr><td>EcoDataCenter</td><td>Falun (SE3)</td><td>Klimatsmart, fjärrvärme</td><td>60 MW</td><td>26 280</td><td>3 504</td><td>17 520</td></tr>
+              <tr><td>Conapto</td><td>Stockholm (SE3)</td><td>Co-location</td><td>20 MW</td><td>8 760</td><td>1 168</td><td>5 840</td></tr>
+              <tr><td>Telekom-knutpunkt (Telia)</td><td>Göteborg (SE3)</td><td>Mobilnät &amp; fiber</td><td>8 MW</td><td>3 504</td><td>467</td><td>2 336</td></tr>
+              <tr><td>Kommunal/industriell hall</td><td>Västsverige (SE3)</td><td>Egen intern IT</td><td>3 MW</td><td>1 314</td><td>175</td><td>876</td></tr>
+              <tr class="sum"><td>Totalt</td><td>Sverige</td><td>Hela bredden</td><td>311 MW</td><td>136 218</td><td>18 162</td><td>90 812</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Omräkning: en villa antas dra 2,28 kW i genomsnitt, en pizzeria 3,42 kW och ett bageri 17,1 kW. 1 MW räcker då till cirka 438 villor, 292 pizzerior eller 58 bagerier. Effekterna är uppskattningar och ska verifieras mot operatörernas egna uppgifter.</p>
+      </article>
+
+      <article class="card queue">
+        <div class="queue-head">
+          <div>
+            <p class="kicker">Elnätets kö</p>
+            <p class="queue-lead">Datacenteransökningar i transmissionsnätskön. Ansökt effekt, inte säkrad eller beviljad.</p>
+          </div>
+          <span class="tag">1 oktober 2026</span>
+        </div>
+        <p class="queue-value">7 326 <span>MW</span></p>
+        <div class="queue-grid">
+          <div><b>≈ 28 %</b><span>av topplasten en kall vinterdag (≈ 26 000 MW)</span></div>
+          <div><b>≈ 7</b><span>kärnkraftsreaktorer (≈ 1 000 MW per reaktor)</span></div>
+          <div><b>5 000+</b><span>MW i Mellansverige (SE3), 2025</span></div>
+        </div>
+        <p class="footnote">Källor: Svenska kraftnät (kötabellen 1 oktober 2026) och SvK via Sveriges Radio (december 2025). Siffran är en ögonblicksbild, inte en löpande uppdatering.</p>
+      </article>
+
+      <article class="card jobs">
+        <div class="cables-head">
+          <div>
+            <h3>Jobb per MW</h3>
+            <p class="muted small">Direkta jobb i drift, inte byggjobb.</p>
+          </div>
+          <span class="tag">Indikator</span>
+        </div>
+        <p class="jobs-value">0,5-1 <span>jobb per MW</span></p>
+        <div class="jobs-grid">
+          <div><b>≈ 0,06-0,11</b><span>jobb per GWh i ett datacenter</span></div>
+          <div><b>≈ 53</b><span>jobb per GWh i ett bageri med 8 anställda och 150 000 kWh/år</span></div>
+        </div>
+        <p class="footnote">Business Sweden uppskattar 1 jobb per MW och Torsboda räknar 0,5-0,75 FTE per MW. Framtida AI-center beräknas kräva 90–95 % mindre personal per MW jämfört med dagens traditionella datacenter. Källor: SVT och Business Sweden, 2026.</p>
+      </article>
+
+      <article class="card cables">
+        <div class="cables-head">
+          <div>
+            <h3>Sugröret</h3>
+            <p class="muted small">Utlandsförbindelser och nettoflöde. Pilen visar riktning.</p>
+          </div>
+          <span class="tag">Exempel</span>
+        </div>
+        <div class="cable-grid" id="kablar"></div>
+        <p class="footnote">→ export från Sverige, ← import. Kapaciteter och flöden är avrundade exempel. Skarpa flöden hämtas från ENTSO-E via server.</p>
+      </article>
+
+      <article class="card story">
+        <p class="kicker">Varför nu</p>
+        <h3>AI, datacenter och elen</h3>
+        <div class="story-body">
+          <p>Datacenter är inte nya. Vi använder dem varje dag: BankID, nyheter, streaming och betalningar. Det som är nytt är AI.</p>
+          <p>En enskild fråga till en AI kostar lite el. Det som kostar är utvecklingen av de stora modellerna, som pågår dygnet runt i stora anläggningar.</p>
+          <div class="ai-cost">
+            <p class="ai-cost-lead">Så mycket el kostar en AI-fråga</p>
+            <div class="ai-cost-grid">
+              <div class="ai-cost-item">
+                <span class="ai-cost-kind">Textfråga, ett par meningar</span>
+                <b>0,3 <small>Wh</small></b>
+                <p>Som att köra mikrovågsugnen i cirka 1,4 sekunder, ha en LED-lampa tänd i 2 minuter eller titta på TV i 10 sekunder.</p>
+              </div>
+              <div class="ai-cost-item">
+                <span class="ai-cost-kind">Röstfråga</span>
+                <b>0,4-0,5 <small>Wh</small></b>
+                <p>Som mikrovågsugnen i 2 sekunder, LED-lampan i 3 minuter eller TV:n i 15 till 20 sekunder.</p>
+              </div>
+            </div>
+            <p class="footnote">Ungefärliga värden för ett svar. Antaganden: mikrovågsugn 800 W, LED-lampa 10 W, TV 100 W. Det som driver elanvändningen är träningen av stora modeller, inte den enskilda frågan.</p>
+          </div>
+          <p>I USA, där en stor del av världens datacenterkapacitet finns, har teknikföretag börjat bygga egna gasdrivna kraftverk för att driva datacenter i väntan på att elnätet byggs ut. Samtidigt säger allt fler, även inom branschen, att takten är för hög: elnät, mark och utsläpp borde lösas innan utbyggnaden fortsätter.</p>
+          <p>Frågan är inte om AI ska finnas. Frågan är vem som betalar för elen, nätet och marken medan den byggs ut.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="cables-head">
+          <div>
+            <h3>Större orter med datacenter</h3>
+            <p class="muted small">Urval av städer i norra Europa med större anläggningar.</p>
+          </div>
+          <span class="tag">Urval</span>
+        </div>
+        <div class="table-wrap">
+          <table class="city-table">
+            <caption class="sr-only">Större orter med datacenter per land</caption>
+            <thead><tr><th scope="col">Land</th><th scope="col">Orter</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sverige</th><td>Stockholm, Göteborg, Malmö, Luleå, Falun</td></tr>
+              <tr><th scope="row">Finland</th><td>Helsinki, Espoo, Tampere, Oulu</td></tr>
+              <tr><th scope="row">Norge</th><td>Oslo, Stavanger, Lørenskog</td></tr>
+              <tr><th scope="row">Danmark</th><td>København, Fredericia, Billund, Foulum</td></tr>
+              <tr><th scope="row">Tyskland</th><td>Frankfurt, Berlin, Hamburg, München, Düsseldorf, Köln, Leipzig</td></tr>
+              <tr><th scope="row">Estland</th><td>Tallinn</td></tr>
+              <tr><th scope="row">Lettland</th><td>Riga</td></tr>
+              <tr><th scope="row">Litauen</th><td>Vilnius</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Listan är ett urval och säger inget om kapacitet eller ägare. Den används som underlag för nästa steg: ägarstaplar för hela området.</p>
+      </article>
+
+      <hr class="section-sep" />
+
+      <header class="panel-head" id="kommun-block">
+        <h2>Kommunal faktabank</h2>
+        <p class="panel-lead">Exempelsiffror för Malmö, Lund, Göteborg och Stockholm. Ställ sakliga frågor till dina lokalpolitiker.</p>
+      </header>
+
+      <div class="grid cols-2 kommun-grid">
+        <article class="card">
+          <label class="sr-only" for="sok">Sök kommun</label>
+          <input class="search" id="sok" type="search" placeholder="Sök kommun…" autocomplete="off" />
+          <div class="kommun-list" id="kommunLista" role="group" aria-label="Välj kommun"></div>
+          <p class="footnote">Siffrorna för de fyra kommunerna är exempel. Fler kommuner kopplas på när SCB- och Ei-datan är på plats.</p>
+        </article>
+        <article class="card" id="kommunDetalj"></article>
+        <p class="sr-only" id="kommunStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ================= 03 KALKYLATOR ================= -->
+    <section class="panel" id="panel-kalkyl" role="tabpanel" aria-labelledby="tab-kalkyl" tabindex="0" hidden>
+      <header class="panel-head">
+        <h2>Kostnads- &amp; pengaflödesmätaren</h2>
+        <p class="panel-lead">Vad kostar det när priset går från normalnivå till dagens nivå? Välj abonnent och justera priserna.</p>
+      </header>
+
+      <div class="grid cols-2">
+        <article class="card">
+          <div class="seg" role="group" aria-label="Välj typ av abonnent">
+            <button class="seg-btn" type="button" data-typ="villa" aria-pressed="true">Villa<small>20 000 kWh/år</small></button>
+            <button class="seg-btn" type="button" data-typ="bageri" aria-pressed="false">Bageri / pizzeria<small>150 000 kWh/år</small></button>
+          </div>
+
+          <label class="field" for="pris">
+            <span>Dagens pris <b id="prisUt">418 öre/kWh</b></span>
+            <input id="pris" type="range" min="20" max="900" step="1" value="418" aria-describedby="prisHjalp" />
+          </label>
+          <span class="sr-only" id="prisHjalp">Justera dagens spotpris i öre per kilowattimme.</span>
+
+          <label class="field" for="normal">
+            <span>Normalpris <b id="normalUt">85 öre/kWh</b></span>
+            <input id="normal" type="range" min="40" max="200" step="1" value="85" aria-describedby="normalHjalp" />
+          </label>
+          <span class="sr-only" id="normalHjalp">Justera det normalpris du vill jämföra med. Om normalpriset ligger nära eller över dagens pris visas ingen merkostnad.</span>
+
+          <div class="result">
+            <p class="lbl">Merkostnad per månad</p>
+            <p class="big"><span id="manad">5 550</span> <small>kr</small></p>
+            <p class="small muted" id="resultatText">Jämfört med ett normalpris på 85 öre/kWh.</p>
+            <div class="mini-grid">
+              <div><span>Per år</span><b id="perAr">66 600 kr</b></div>
+              <div><span>Merkostnad per kWh</span><b id="perKwh">3,33 kr</b></div>
+              <div><span>Per dag</span><b id="perDag">182 kr</b></div>
+            </div>
+            <p class="cmp" id="jamforelse"></p>
+          </div>
+        </article>
+
+        <div class="stack">
+          <article class="card">
+            <h3>Var tar pengarna vägen?</h3>
+            <p class="muted small">En typisk elräkning, öre/kWh. Spotpriset följer reglaget till vänster.</p>
+            <div class="bill-bar" id="billBar" role="img" aria-label="Fördelning av elräkningen"></div>
+            <ul class="legend" id="billLegend"></ul>
+            <p class="footnote">Nätavgift och energiskatt är schablonvärden. Moms 25 % tillkommer på hela beloppet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="method" aria-label="Metod och källor">
+      <details>
+        <summary>Så räknar vi</summary>
+        <div class="inner">
+          <p>Spotpriset är det pris elhandlare betalar på marknaden, exklusive moms, energiskatt och nätavgift. Priset sätts per elområde och per kvart sedan 1 oktober 2025.</p>
+          <p>Omräkningen utgår från genomsnittlig effekt: en villa 2,28 kW, en pizzeria 3,42 kW och ett bageri 17,1 kW. 1 MW räcker då till cirka 438 villor, 292 pizzerior eller 58 bagerier.</p>
+          <p>Merkostnaden i kalkylatorn är prisskillnaden mot det normalpris du väljer, multiplicerad med årsförbrukningen. Den är ett mått på vad prisläget kostar, inte en prognos.</p>
+          <p>Rekordet högst upp är det högsta 15-minuterspriset i SE4 under 2026: 898,07 öre/kWh den 14 september 2026 kl 19:30, enligt Nord Pool-data via Elbruk. Rekordet är en kontrollerad historisk siffra och räknas inte om automatiskt.</p>
+          <p>Kösiffran 7 326 MW är ansökningar i transmissionsnätskön per 1 oktober 2026, inte beviljad eller säkrad effekt. Jämförelserna är ungefärliga: Sveriges topplast en kall vinterdag antas till cirka 26 000 MW och en kärnkraftsreaktor till cirka 1 000 MW. Uppgiften om 5 000 MW i Mellansverige kommer från SvK:s uttalanden till Sveriges Radio i december 2025.</p>
+          <p>90-dagarskorrelationen bygger på dygnsmedel för SE4-priset och vinden på 100 meters höjd vid två punkter, 54,5 grader nord och 9,5 grader ost i Schleswig-Holstein samt 56,0 grader nord och 9,0 grader ost i Jylland. Vinden är medelvärdet av de två punkterna, 17 augusti till 14 november 2026. Pearson r = -0,60. Sambandet är statistiskt, inte ett bevis på orsak.</p>
+          <p>Jobb per MW bygger på Business Swedens uppskattning 1 jobb per MW och Torsbodas bedömning 0,5-0,75 FTE per MW. Framtida AI-center beräknas kräva 90–95 % mindre personal per MW jämfört med dagens traditionella datacenter.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Datakällor</summary>
+        <div class="inner">
+          <ul>
+            <li><a href="https://www.elprisetjustnu.se/elpris-api" rel="noopener">Elpriset just nu</a>: öppet API med svenska spotpriser från ENTSO-E.</li>
+            <li><a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>: väderprognoser med öppna modeller (DWD ICON).</li>
+            <li><a href="https://www.smhi.se/" rel="noopener">SMHI</a>: öppna väderdata för Sverige.</li>
+            <li><a href="https://www.svk.se/" rel="noopener">Svenska kraftnät</a>: överföring, utlandsförbindelser och kötabellen för anslutningsärenden.</li>
+            <li><a href="https://www.svk.se/aktorsportalen/anslut-till-transmissionsnatet/information-om-pagaende-anslutningsarenden/" rel="noopener">Svenska kraftnät</a>: 7 326 MW datacenteransökningar i kön per 1 oktober 2026.</li>
+            <li><a href="https://www.sverigesradio.se/artikel/varningen-stora-datacenter-kan-hoja-elpriset" rel="noopener">Sveriges Radio</a>: SvK om 5 000 MW i Mellansverige, december 2025.</li>
+            <li><a href="https://www.svt.se/nyheter/lokalt/vasternorrland/underlaget-avslojar-jatterisk-med-ai-center-95-procent-farre-jobb-i-framtiden" rel="noopener">SVT</a>: jobb per MW i AI-center, juli 2026.</li>
+            <li><a href="https://www.elbruk.se/elpris-historik-2026" rel="noopener">Elbruk / Nord Pool</a>: historiska spotpriser och rekord per elområde.</li>
+            <li><a href="https://projekt.vattenfall.se/vindprojekt/om-vindkraft/sa-fungerar-vindkraft/" rel="noopener">Vattenfall</a>: vindkraftens effektkurva.</li>
+            <li><a href="https://www.energimarknadsbyran.se/el/dina-elavtal-och-kostnader/elhandelsavtalet/elpriser-statistik/manadspriser-pa-elborsen/" rel="noopener">Energimarknadsbyrån</a>: månadspriser på elbörsen.</li>
+            <li><a href="https://www.scb.se/hitta-statistik/statistik-efter-amne/energi/tillforsel-och-anvandning-av-energi/manatlig-elstatistik-och-byten-av-elleverantor/pong/tabell-och-diagram/import-och-export-av-el-manadsvis/" rel="noopener">SCB</a> och <a href="https://www.energimyndigheten.se/energisystem-och-analys/sveriges-energisystem/hur-fungerar-energisystemet/tillforsel/" rel="noopener">Energimyndigheten</a>: import och export av el per land.</li>
+            <li><a href="https://www.scb.se/" rel="noopener">SCB</a>: hushåll och företag per kommun.</li>
+            <li><a href="https://www.ei.se/" rel="noopener">Energimarknadsinspektionen</a>: nätavgifter och elmarknad.</li>
+            <li><a href="https://www.ri.se/" rel="noopener">RISE</a> och <a href="https://www.ey.com/sv_se" rel="noopener">EY Sverige</a>: underlag om elbehov och industriell omställning (2026).</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>Om Kraftkollen</summary>
+        <div class="inner">
+          <p>Redaktionen Kraftkollen är politiskt obunden och drivs ideellt av Energi-hubben. Kontakt: <a href="mailto:svensson.fika@gmail.com">svensson.fika@gmail.com</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Energifattigdom</summary>
+        <div class="inner">
+          <p>Energifattigdom är brist på tillgång till elektricitet. Termen används främst för att beskriva situationen för många i utvecklingsländer. Källa: <a href="https://sv.wikipedia.org/wiki/Energifattigdom" rel="noopener">Wikimedia</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>Vad är live, källbelagt och uppskattat?</summary>
+        <div class="inner">
+          <p><b>Live</b> hämtas direkt i webbläsaren: spotpriser per elområde från elprisetjustnu.se (Nord Pool/ENTSO-E) och vind på 100 meters höjd från Open-Meteo (DWD ICON). Priser och vind uppdateras var 15:e minut och cachas i 15 minuter. Om hämtningen misslyckas visas senast kända värden med tidsstämpel.</p>
+          <p><b>Källbelagt</b> är rekordet, kösiffran, månadspriserna, exportstatistiken, 90-dagarskorrelationen och jobbsiffrorna. Varje sådan siffra har källa och datum i texten eller under Datakällor.</p>
+          <p><b>Uppskattat</b> är datacenteranläggningarnas effekter, omräkningarna till villor, bagerier och pizzerior samt de fyra kommunernas befolknings- och företagssiffror. De är rimliga exempel men måste verifieras mot operatörerna och SCB innan de används som fakta. Nätavgift och energiskatt i kalkylatorn är schablonvärden.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Kontakt</summary>
+        <div class="inner">
+          <p>Kontakt: <a href="mailto:svensson.fika@gmail.com">svensson.fika@gmail.com</a></p>
+        </div>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap share" aria-labelledby="share-rubrik">
+    <p class="share-title" id="share-rubrik">Dela Kraftkollen</p>
+    <div class="share-row">
+      <a class="share-btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fenergi-hubben.github.io%2FKraftkollen%2F" target="_blank" rel="noopener">Facebook</a>
+      <a class="share-btn" id="shareX" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fenergi-hubben.github.io%2FKraftkollen%2F&amp;text=Kraftkollen%20%E2%80%93%20vem%20betalar%20elnotan%3F" target="_blank" rel="noopener">X</a>
+      <a class="share-btn" id="shareLi" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fenergi-hubben.github.io%2FKraftkollen%2F" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="share-btn" id="shareMail" href="mailto:?subject=Kraftkollen%20%E2%80%93%20vem%20betalar%20elnotan%3F&amp;body=Live%20elpriser%20och%20vind%2C%20och%20hur%20utlandskablar%2C%20datacenter%20och%20eln%C3%A4tsk%C3%B6%20p%C3%A5verkar%20elnotan.%20https%3A%2F%2Fenergi-hubben.github.io%2FKraftkollen%2F">E-post</a>
+      <button class="share-btn" type="button" id="shareCopy">Kopiera länk</button>
+      <button class="share-btn share-btn--primary" type="button" id="shareNative" hidden>Dela…</button>
+    </div>
+  </div>
+  <div class="wrap footer-row">
+    <div>
+      <p>Oberoende i data och fakta. Debattinlägg är tydligt markerade.</p>
+      <p class="fine">Kontakt: <a href="mailto:svensson.fika@gmail.com">svensson.fika@gmail.com</a></p>
+      <p class="fine">Kraftkollen är ett oberoende granskningsverktyg. Fakta och siffror tar inte ställning i partipolitik; debattinlägg är redaktionella och markerade som Debatt. Vi redovisar vad siffrorna visar, även när de är obekväma. Priser och vind hämtas live; historik, kösiffror och anläggningseffekter är källbelagda eller uppskattningar.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.elprisetjustnu.se/elpris-api" rel="noopener">Elpriser</a>
+      <a href="https://open-meteo.com/" rel="noopener">Väder</a>
+      <a href="https://www.svk.se/" rel="noopener">Kraftnät</a>
+      <a href="https://www.scb.se/" rel="noopener">Statistik</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="debatt" id="debattDialog" aria-labelledby="debattRubrik">
+  <div class="debatt-inner">
+    <div class="debatt-head">
+      <div>
+        <p class="debatt-kicker">Debatt · Kraftkollen tycker</p>
+        <h2 id="debattRubrik">Har den gröna omställningen orsakat en del av den rådande situationen?</h2>
+      </div>
+      <button class="debatt-close" type="button" aria-label="Stäng debattinlägget" title="Stäng">×</button>
+    </div>
+    <p><b>Nätbrist och ökande efterfrågan:</b> Flaskhalsar och sega tillståndsprocesser hindrar el från norr att nå söderut. Samtidigt växer antalet datacenter och elbilar i södra Sverige, vilket förstärker trycket på ett redan ansträngt nät.</p>
+    <p><b>Tappad konkurrenskraft och förlorade jobb:</b> När företag i SE3-SE4 betalar betydligt mer för elen eller nekas utökad kapacitet uteblir investeringar och jobb flyttar norrut eller utomlands.</p>
+    <p>Omställningen som skulle ge hållbar tillväxt har blivit en bromskloss i södra Sverige. Företag, arbetstagare och privatpersoner betalar priset medan politiken står handfallen.</p>
+    <h3>Politiken</h3>
+    <p>Skånes Effektkommission kallar läget "oacceptabelt" och kräver krafttag från regeringen. Samtidigt breddar regeringen elbilspremien, ett stöd för bilköp, där bilarna ska laddas och ytterligare el ska användas. (<a href="https://utveckling.skane.se/nyheter/regional-utveckling/2026/elsituationen-ar-oacceptabel---skanes-effektkommission-kraver-krafttag-fran-regeringen/" rel="noopener">Skånes Effektkommission</a> · <a href="https://www.svt.se/nyheter/inrikes/senaste-nytt-om-val-2026?inlagg=4ed6c19d1d821785af0f791f933c3216" rel="noopener">SVT om elbilspremien</a>)</p>
+    <h3>Protestera eländet där det är politiskt skapat. Politiker lyssnar bara när det märks:</h3>
+    <ul>
+      <li><b>Pressa beslutsfattarna:</b> Skriv och ring ofta till kommunpolitiker och riksdagsledamöter. Kräv svar på varför söder betalar mer, varför nätet dröjer och hur drabbade ska kompenseras.</li>
+      <li><b>Synliga aktioner:</b> Man hör flera som tycker "gör som fransmännen": tippa gödsel utanför kommunhuset. Samla grannar och företagare till demonstrationer och aktioner som syns. Gör aktioner inom lagens ram.</li>
+    </ul>
+    <p class="debatt-note">Debattinläggen här är Kraftkollens åsikter och vi är inte emot den gröna omställningen, när den görs på ett hållbart sätt.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     DATA: senast kända skarpa värden. Används som startläge och som
+     fallback om live-hämtningen misslyckas. loadData() returnerar ett
+     objekt med exakt samma form, så renderAll(data) kan byta datakälla
+     utan att renderingsfunktionerna ändras.
+     ------------------------------------------------------------------ */
+  var PRIS_API = 'https://www.elprisetjustnu.se/api/v1/prices/';
+  var WIND_API = 'https://api.open-meteo.com/v1/forecast?latitude=54.5,56.0&longitude=9.5,9.0&current=wind_speed_100m&hourly=wind_speed_100m&forecast_days=4&timezone=UTC';
+  var CACHE_KEY = 'kraftkollen.live.v2';
+  var CACHE_TTL = 15 * 60 * 1000;
+  var FETCH_TIMEOUT_MS = 15000;
+
+  var DATA = {
+    uppdaterad: '2026-11-27T16:15:00+01:00',
+    vind: { ms: 7.4, plats: 'norra Tyskland & Jylland' },
+    priser: { SE1: 157, SE2: 142, SE3: 373, SE4: 418 },
+    priserDag: { SE1: 148, SE2: 151, SE3: 310, SE4: 354 },
+    prognos: [
+      { dag: 'I dag', vind: 7.4, priser: { SE1: 148, SE2: 151, SE3: 310, SE4: 354 }, lage: 'Fastställt', ton: 'high', not: 'Dygnsmedel av Nord Pools priser.' },
+      { dag: 'I morgon', vind: 8.1, priser: { SE1: 155, SE2: 160, SE3: 205, SE4: 209 }, lage: 'Fastställt', ton: '', not: 'Dygnsmedel, publicerat kl 13.' },
+      { dag: 'Dag 3', vind: 9.2, priser: null, lage: 'Indikator', ton: '', not: 'Priset fastställs i morgon. Vindprognos.' }
+    ],
+    kommuner: [
+      { namn: 'Malmö', lan: 'Skåne', zon: 'SE4', nat: 45, hushall: 155000, foretag: 12400 },
+      { namn: 'Lund', lan: 'Skåne', zon: 'SE4', nat: 45, hushall: 55000, foretag: 4100 },
+      { namn: 'Göteborg', lan: 'Västra Götaland', zon: 'SE3', nat: 39, hushall: 290000, foretag: 21000 },
+      { namn: 'Stockholm', lan: 'Stockholm', zon: 'SE3', nat: 42, hushall: 480000, foretag: 38000 }
+    ],
+    kalkyl: { villa: 20000, bageri: 150000, pizzeria: 30000, normalpris: 85 }
+  };
+
+  var ZONER = ['SE1', 'SE2', 'SE3', 'SE4'];
+  var VILLA = DATA.kalkyl.villa;
+  var BAGERI = DATA.kalkyl.bageri;
+  var nf = new Intl.NumberFormat('sv-SE');
+  var nf1 = new Intl.NumberFormat('sv-SE', { maximumFractionDigits: 1 });
+
+  function kr(n) { return nf.format(Math.round(n)); }
+  function el(id) { return document.getElementById(id); }
+
+  /* ---------------------------- Tid och status ---------------------------- */
+  function isoDag(forskjutning) {
+    var d = new Date(Date.now() + forskjutning * 86400000);
+    return new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(d);
+  }
+
+  function apiDatum(iso) {
+    var p = iso.split('-');
+    return p[0] + '/' + p[1] + '-' + p[2];
+  }
+
+  function tidText(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var dag = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Stockholm', day: 'numeric', month: 'long', year: 'numeric'
+    }).format(d);
+    var tid = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit'
+    }).format(d);
+    return dag + ', ' + tid;
+  }
+
+  function setStatus(iso, live, fel) {
+    var t = el('uppdateradTid');
+    if (t) t.textContent = 'Uppdaterad ' + tidText(iso);
+    var s = el('datastatus');
+    var retryBtn = el('retryBtn');
+    if (!s) return;
+    s.className = 'testflag' + (fel ? ' is-err' : (live ? ' is-live' : ''));
+    if (fel) {
+      s.textContent = 'kunde inte hämta live-data, visar senast kända värden';
+      if (retryBtn) retryBtn.hidden = false;
+    } else if (live) {
+      s.textContent = 'priser och vind hämtas live';
+      if (retryBtn) retryBtn.hidden = true;
+    } else {
+      s.textContent = 'senast kända värden';
+      if (retryBtn) retryBtn.hidden = true;
+    }
+    s.setAttribute('aria-busy', 'false');
+  }
+
+  /* ---------------------------- Hämtning ---------------------------- */
+  function fetchJson(url, forsoek) {
+    var maxForsoek = forsoek || 2;
+    var forsok = 0;
+
+    function attempt() {
+      forsok++;
+      var kontrol = new AbortController();
+      var tid = setTimeout(function () { kontrol.abort(); }, FETCH_TIMEOUT_MS);
+      return fetch(url, { signal: kontrol.signal, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          clearTimeout(tid);
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .catch(function (fel) {
+          clearTimeout(tid);
+          if (forsok < maxForsoek) {
+            console.warn('Kraftkollen: fetch misslyckades (' + fel.message + '), försöker igen (' + forsok + '/' + maxForsoek + ')');
+            return attempt();
+          }
+          throw fel;
+        });
+    }
+    return attempt();
+  }
+
+  function valideraSvar(data, typ) {
+    if (!data) return false;
+    if (typ === 'pris') {
+      var p = data.priser;
+      if (!p) return false;
+      return typeof p.SE1 === 'number' && p.SE1 > 0 &&
+             typeof p.SE2 === 'number' && p.SE2 > 0 &&
+             typeof p.SE3 === 'number' && p.SE3 > 0 &&
+             typeof p.SE4 === 'number' && p.SE4 > 0 &&
+             data.vind && typeof data.vind.ms === 'number';
+    }
+    return true;
+  }
+
+  function hamtaPriser(dag, forsoek) {
+    return Promise.all(ZONER.map(function (zon) {
+      return fetchJson(PRIS_API + apiDatum(dag) + '_' + zon + '.json', forsoek)
+        .then(function (lista) { return { zon: zon, lista: lista }; })
+        .catch(function () { return { zon: zon, lista: null }; });
+    })).then(function (res) {
+      var ut = {};
+      var antal = 0;
+      res.forEach(function (r) {
+        if (!r.lista || !r.lista.length) return;
+        antal++;
+        var nu = null;
+        var summa = 0;
+        var nuTid = Date.now();
+        r.lista.forEach(function (p) {
+          var start = Date.parse(p.time_start);
+          var slut = Date.parse(p.time_end);
+          var pris = p.SEK_per_kWh * 100;
+          summa += pris;
+          if (nuTid >= start && nuTid < slut) nu = pris;
+          if (nu === null && start <= nuTid) nu = pris;
+        });
+        ut[r.zon] = {
+          current: nu !== null ? nu : summa / r.lista.length,
+          dagmedel: summa / r.lista.length
+        };
+      });
+      if (!antal) throw new Error('Inga spotpriser');
+      return ut;
+    });
+  }
+
+  function hamtaVind(forsoek) {
+    return fetchJson(WIND_API, forsoek).then(function (svar) {
+      var platser = Array.isArray(svar) ? svar : [svar];
+      if (!platser.length) throw new Error('Ingen vind');
+      var nuVarden = platser.map(function (p) {
+        return p.current && typeof p.current.wind_speed_100m === 'number' ? p.current.wind_speed_100m : null;
+      }).filter(function (v) { return v !== null; });
+      if (!nuVarden.length) throw new Error('Ingen aktuell vind');
+
+      var nu = nuVarden.reduce(function (a, b) { return a + b; }, 0) / nuVarden.length / 3.6;
+      var dagar = {};
+      platser.forEach(function (p) {
+        var tider = p.hourly && p.hourly.time ? p.hourly.time : [];
+        var varden = p.hourly && p.hourly.wind_speed_100m ? p.hourly.wind_speed_100m : [];
+        var perDag = {};
+        for (var i = 0; i < tider.length; i++) {
+          if (typeof varden[i] !== 'number') continue;
+          var dag = new Intl.DateTimeFormat('sv-SE', {
+            timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit'
+          }).format(new Date(tider[i] + 'Z'));
+          if (!perDag[dag]) perDag[dag] = [];
+          perDag[dag].push(varden[i]);
+        }
+        Object.keys(perDag).forEach(function (dag) {
+          var m = perDag[dag].reduce(function (a, b) { return a + b; }, 0) / perDag[dag].length;
+          if (!dagar[dag]) dagar[dag] = [];
+          dagar[dag].push(m);
+        });
+      });
+      Object.keys(dagar).forEach(function (dag) {
+        var arr = dagar[dag];
+        dagar[dag] = arr.reduce(function (a, b) { return a + b; }, 0) / arr.length / 3.6;
+      });
+      return { nu: nu, dagar: dagar };
+    });
+  }
+
+  function cacheLas() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.tid || Date.now() - o.tid > CACHE_TTL || !o.data) return null;
+      return o.data;
+    } catch (e) { return null; }
+  }
+
+  function cacheSkriv(data) {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ tid: Date.now(), data: data }));
+    } catch (e) { /* privat läge eller full lagring */ }
+  }
+
+  function byggData(idag, imorgon, vind) {
+    var priser = {};
+    var priserDag = {};
+    ZONER.forEach(function (zon) {
+      priser[zon] = idag && idag[zon] ? Math.round(idag[zon].current) : DATA.priser[zon];
+      priserDag[zon] = idag && idag[zon] ? Math.round(idag[zon].dagmedel) : DATA.priserDag[zon];
+    });
+
+    var dag1 = isoDag(1);
+    var dag2 = isoDag(2);
+    var vindNu = vind ? Math.round(vind.nu * 10) / 10 : DATA.vind.ms;
+    var vind1 = vind && vind.dagar[dag1] != null ? Math.round(vind.dagar[dag1] * 10) / 10 : null;
+    var vind2 = vind && vind.dagar[dag2] != null ? Math.round(vind.dagar[dag2] * 10) / 10 : null;
+    var imorgonPriser = {};
+    ZONER.forEach(function (zon) {
+      imorgonPriser[zon] = imorgon && imorgon[zon] ? Math.round(imorgon[zon].dagmedel) : null;
+    });
+
+    var prognos = [
+      {
+        dag: 'I dag', vind: vindNu, priser: priserDag, lage: 'Fastställt',
+        ton: priserDag.SE4 > 250 ? 'high' : (priserDag.SE4 < 120 ? 'low' : ''),
+        not: 'Dygnsmedel av Nord Pools priser.'
+      },
+      {
+        dag: 'I morgon', vind: vind1, priser: imorgonPriser,
+        lage: imorgonPriser.SE4 === null ? 'Väntar' : 'Fastställt',
+        ton: imorgonPriser.SE4 === null ? '' : (imorgonPriser.SE4 > 250 ? 'high' : (imorgonPriser.SE4 < 120 ? 'low' : '')),
+        not: imorgonPriser.SE4 === null ? 'Publiceras av Nord Pool kl 13.' : 'Dygnsmedel, publicerat kl 13.'
+      },
+      {
+        dag: 'Dag 3', vind: vind2, priser: null, lage: 'Indikator', ton: '',
+        not: 'Priset fastställs i morgon. Vindprognos.'
+      }
+    ];
+
+    return {
+      uppdaterad: new Date().toISOString(),
+      vind: { ms: vindNu, plats: 'norra Tyskland & Jylland' },
+      priser: priser,
+      priserDag: priserDag,
+      prognos: prognos,
+      kommuner: DATA.kommuner,
+      kalkyl: DATA.kalkyl,
+      live: !!idag
+    };
+  }
+
+  function loadData(tvinga) {
+    if (!tvinga) {
+      var cachad = cacheLas();
+      if (cachad) return Promise.resolve(cachad);
+    }
+    setLoadingState(true);
+    var maxForsok = (location.protocol === 'file:') ? 1 : 2;
+    return Promise.all([
+      hamtaPriser(isoDag(0), maxForsok).catch(function (e) { console.warn('Pris dag 0 fel:', e); return null; }),
+      hamtaPriser(isoDag(1), maxForsok).catch(function (e) { console.warn('Pris dag 1 fel:', e); return null; }),
+      hamtaVind(maxForsok).catch(function (e) { console.warn('Vind fel:', e); return null; })
+    ]).then(function (res) {
+      if (!res[0]) throw new Error('Ingen prisdata för i dag');
+      var data = byggData(res[0], res[1], res[2]);
+      if (data && valideraSvar(data, 'pris')) {
+        cacheSkriv(data);
+        setLoadingState(false, false);
+        return data;
+      }
+      throw new Error('Ogiltigt API-svar');
+    }).catch(function (fel) {
+      setLoadingState(false, true);
+      throw fel;
+    });
+  }
+
+  function setLoadingState(loading, error) {
+    var statusEl = el('datastatus');
+    var timeEl = el('uppdateradTid');
+    var retryBtn = el('retryBtn');
+    if (statusEl) {
+      statusEl.setAttribute('aria-busy', loading ? 'true' : 'false');
+      if (loading) {
+        statusEl.className = 'testflag';
+        statusEl.textContent = 'hämtar live-data…';
+      } else if (error) {
+        statusEl.className = 'testflag is-err';
+        statusEl.textContent = 'kunde inte hämta live-data, visar senast kända värden';
+        if (retryBtn) retryBtn.hidden = false;
+      } else {
+        statusEl.className = 'testflag is-live';
+        statusEl.textContent = 'priser och vind hämtas live';
+        if (retryBtn) retryBtn.hidden = true;
+      }
+    }
+    // Disable/enable theme toggle during load
+    var themeToggle = el('themeToggle');
+    if (themeToggle) themeToggle.disabled = loading;
+  }
+
+  /* ---------------------------- Flikar ---------------------------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+  function selectTab(tab, focus, behallHash) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      p.hidden = p.id !== tab.getAttribute('aria-controls');
+    });
+    if (focus) tab.focus();
+    if (!behallHash) {
+      var hash = '#' + tab.id.replace('tab-', '');
+      try { history.replaceState(null, '', hash); } catch (e) { /* file:// */ }
+    }
+  }
+
+  function handleHash() {
+    if (location.hash === '#debatt') {
+      var d = document.getElementById('debattDialog');
+      if (d && typeof d.showModal === 'function') d.showModal();
+      return;
+    }
+    if (location.hash === '#kommun') {
+      var dcTab = document.getElementById('tab-datacenter');
+      if (dcTab) selectTab(dcTab, false, true);
+      var kommunBlock = document.getElementById('kommun-block');
+      if (kommunBlock) setTimeout(function () { kommunBlock.scrollIntoView(); }, 0);
+      return;
+    }
+    var match = tabs.filter(function (t) { return '#' + t.id.replace('tab-', '') === location.hash; })[0];
+    if (match) selectTab(match, false, true);
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  /* ---------------------------- Vindmodell ---------------------------- */
+  var VINDSTEG = [
+    { max: 4.999, c: '179, 55, 36', label: '0–4' },
+    { max: 7.999, c: '194, 118, 12', label: '5–7' },
+    { max: 10.999, c: '138, 138, 26', label: '8–10' },
+    { max: 99, c: '47, 125, 91', label: '11+' }
+  ];
+
+  function vindStegIndex(ms) {
+    for (var i = 0; i < VINDSTEG.length; i++) {
+      if (ms <= VINDSTEG[i].max) return i;
+    }
+    return VINDSTEG.length - 1;
+  }
+
+  function vindProduktion(ms) {
+    if (ms < 4) return 0;
+    if (ms < 5) return Math.round((ms - 4) * 10);
+    if (ms < 7) return Math.round(10 + (ms - 5) / 2 * 20);
+    if (ms < 8) return Math.round(30 + (ms - 7) * 20);
+    if (ms < 10) return Math.round(50 + (ms - 8) / 2 * 30);
+    if (ms < 11) return Math.round(80 + (ms - 10) * 20);
+    return 100;
+  }
+
+  function vindEtikett(prod) {
+    if (prod === 0) return { text: 'Stilla', klass: 'pill--amber' };
+    if (prod < 30) return { text: 'Svag vind', klass: 'pill--amber' };
+    if (prod < 60) return { text: 'Måttlig vind', klass: 'pill--fact' };
+    if (prod < 100) return { text: 'God vind', klass: 'pill--green' };
+    return { text: 'Full effekt', klass: 'pill--green' };
+  }
+
+  /* ---------------------------- Kalkylator ---------------------------- */
+  var calc = { typ: 'villa' };
+  var prisIn = el('pris');
+  var normalIn = el('normal');
+  var prisUt = el('prisUt');
+  var normalUt = el('normalUt');
+  var anvandareHarJusterat = false;
+
+  function kwhFor(typ) { return typ === 'bageri' ? BAGERI : VILLA; }
+
+  function uppdateraKalkyl() {
+    var pris = Number(prisIn.value);
+    var normal = Number(normalIn.value);
+    /* Inga klampingar – användaren får sätta normalpris 40-200 fritt.
+       Om normalpris >= dagens pris visas diff 0 med förklarande text. */
+
+    var diffOre = Math.max(0, pris - normal);
+    var diffKr = diffOre / 100;
+    var kwh = kwhFor(calc.typ);
+    var perAr = diffKr * kwh;
+    var perManad = perAr / 12;
+
+    prisUt.textContent = pris + ' öre/kWh';
+    normalUt.textContent = normal + ' öre/kWh';
+    prisIn.setAttribute('aria-valuetext', pris + ' öre per kilowattimme');
+    normalIn.setAttribute('aria-valuetext', normal + ' öre per kilowattimme');
+
+    el('manad').textContent = kr(perManad);
+    el('perAr').textContent = kr(perAr) + ' kr';
+    el('perKwh').textContent = nf1.format(diffKr) + ' kr';
+    el('perDag').textContent = kr(perAr / 365) + ' kr';
+    el('resultatText').textContent = 'Jämfört med ett normalpris på ' + normal + ' öre/kWh.';
+
+    var jamf = el('jamforelse');
+    if (diffOre === 0) {
+      if (normal > pris) {
+        jamf.textContent = 'Normalpriset (' + normal + ' öre/kWh) är högre än dagens pris (' + pris + ' öre/kWh), ingen merkostnad.';
+      } else {
+        jamf.textContent = 'Normalpriset ligger på dagens pris, ingen merkostnad att visa.';
+      }
+    } else if (calc.typ === 'bageri') {
+      jamf.textContent = 'Ungefär som en mindre lokalhyra, varje månad.';
+    } else {
+      jamf.textContent = 'Pengar som inte blir kvar i hushållskassan.';
+    }
+
+    /* Elräkningens delar (schablonvärden) */
+    var nat = 45;
+    var skatt = 36;
+    var spot = pris;
+    var exMoms = spot + nat + skatt;
+    var moms = exMoms * 0.25;
+    var total = exMoms + moms;
+    var delar = [
+      { namn: 'Spotpris', v: spot, farg: '#b33724' },
+      { namn: 'Nätavgift', v: nat, farg: '#2b5f7d' },
+      { namn: 'Energiskatt', v: skatt, farg: '#8a5a06' },
+      { namn: 'Moms', v: moms, farg: '#7c8890' }
+    ];
+    el('billBar').innerHTML = delar.map(function (d) {
+      return '<i style="width:' + (d.v / total * 100).toFixed(1) + '%;background:' + d.farg + '"></i>';
+    }).join('');
+    el('billBar').setAttribute('aria-label', 'Elräkning: ' + delar.map(function (d) { return d.namn + ' ' + Math.round(d.v) + ' öre'; }).join(', ') + '. Totalt ' + Math.round(total) + ' öre per kilowattimme.');
+    el('billLegend').innerHTML = delar.map(function (d) {
+      return '<li><span class="sw" style="background:' + d.farg + '"></span>' + d.namn + '<b>' + Math.round(d.v) + ' öre</b></li>';
+    }).join('') + '<li class="is-total"><span class="sw"></span>Totalt<b>' + Math.round(total) + ' öre/kWh</b></li>';
+  }
+
+  /* ---------------------------- Rendering ---------------------------- */
+  function renderPriser(data) {
+    var chart = el('prisChart');
+    var maxPris = Math.max.apply(null, ZONER.map(function (zon) { return data.priser[zon]; }));
+    var maxSkala = (maxPris > 0 ? maxPris : 1) * 1.1;
+    chart.innerHTML = '';
+
+    ZONER.forEach(function (zon) {
+      var v = data.priser[zon];
+      var col = document.createElement('div');
+      col.className = 'bar-col';
+      col.innerHTML =
+        '<div class="bar-area">' +
+          '<div class="bar' + (v === maxPris ? ' bar--high' : '') + '" style="--h:' + (Math.max(0, v) / maxSkala * 100).toFixed(1) + '%" ' +
+            'role="img" aria-label="' + zon + ': ' + v + ' öre per kilowattimme"><b>' + v + '</b></div>' +
+        '</div>' +
+        '<span class="bar-zone">' + zon + '</span>';
+      chart.appendChild(col);
+    });
+
+    var ugnKwh = 1800;
+    ['SE1', 'SE2', 'SE3', 'SE4'].forEach(function (zon) {
+      var p = data.priser[zon];
+      el('pizzPris' + zon).textContent = nf.format(Math.round(p));
+      el('pizzKost' + zon).textContent = nf.format(Math.round(p / 100 * ugnKwh));
+    });
+    var pct = data.priser.SE1 > 0 ? Math.round((data.priser.SE4 - data.priser.SE1) / data.priser.SE1 * 100) : 0;
+    var calloutPct = el('calloutPct');
+    if (calloutPct) calloutPct.textContent = nf.format(pct);
+    var ratio = data.priser.SE1 > 0 ? data.priser.SE4 / data.priser.SE1 : 0;
+    el('prisRatio').textContent = nf1.format(ratio) + ' gånger';
+
+    if (!anvandareHarJusterat) prisIn.value = Math.round(data.priser.SE4);
+  }
+
+  function renderVindkurva(ms) {
+    var W = 340, H = 148, pl = 30, pr = 8, pt = 14, pb = 24;
+    var maxMs = 14;
+    function x(v) { return pl + (v / maxMs) * (W - pl - pr); }
+    function y(pct) { return pt + (1 - pct / 100) * (H - pt - pb); }
+    var punkter = [[0, 0], [3.5, 0], [5, 10], [7, 30], [8, 50], [10, 80], [11, 100], [14, 100]];
+    var d = punkter.map(function (p, i) {
+      return (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1);
+    }).join(' ');
+    var area = d + ' L' + x(maxMs).toFixed(1) + ' ' + y(0).toFixed(1) +
+      ' L' + x(0).toFixed(1) + ' ' + y(0).toFixed(1) + ' Z';
+    var mx = x(ms);
+    var prod = vindProduktion(ms);
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Vindkraftens effektkurva. 0 procent under 4 meter per sekund, 10 till 30 procent vid 5 till 7, 50 till 80 procent vid 8 till 10 och full effekt vid 11 till 14. Just nu ' + nf1.format(ms) + ' meter per sekund, cirka ' + prod + ' procent.">';
+    svg += '<title>Vindkraftens effektkurva</title>';
+    [0, 50, 100].forEach(function (p) {
+      svg += '<line class="grid" x1="' + pl + '" y1="' + y(p).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + y(p).toFixed(1) + '"/>';
+      svg += '<text class="axis" x="' + (pl - 6) + '" y="' + (y(p) + 3).toFixed(1) + '" text-anchor="end">' + p + ' %</text>';
+    });
+    [0, 5, 10, 14].forEach(function (m) {
+      svg += '<line class="grid" x1="' + x(m).toFixed(1) + '" y1="' + pt + '" x2="' + x(m).toFixed(1) + '" y2="' + y(0).toFixed(1) + '"/>';
+      svg += '<text class="axis" x="' + x(m).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + m + '</text>';
+    });
+    svg += '<path class="area" d="' + area + '"/>';
+    svg += '<path class="line" d="' + d + '"/>';
+    /* Markören ritas vid y(prod) – inte y(0). Linjen är en lodrät guide ned till axeln. */
+    svg += '<line class="marker" x1="' + mx.toFixed(1) + '" y1="' + y(prod).toFixed(1) + '" x2="' + mx.toFixed(1) + '" y2="' + y(0).toFixed(1) + '"/>';
+    svg += '<circle class="dot" cx="' + mx.toFixed(1) + '" cy="' + y(prod).toFixed(1) + '" r="4.5"/>';
+    svg += '<text class="mlabel" x="' + (mx + 7).toFixed(1) + '" y="' + (pt + 9) + '">' + nf1.format(ms) + ' m/s · ' + prod + ' %</text>';
+    svg += '</svg>';
+    el('vindkurva').innerHTML = svg;
+  }
+
+  function renderVind(data) {
+    var ms = data.vind.ms;
+    var prod = vindProduktion(ms);
+    var steg = vindStegIndex(ms);
+    var etikett = vindEtikett(prod);
+
+    el('vindMs').textContent = nf1.format(ms);
+    el('statVind').textContent = nf1.format(ms);
+    el('vindKalla').textContent = 'Schleswig-Holstein & Jylland · hämtat ' + tidText(data.uppdaterad);
+    el('vindPill').textContent = etikett.text;
+    el('vindPill').className = 'pill ' + etikett.klass;
+    el('vindNote').textContent = '≈ ' + prod + ' % av vindkraftverkets effekt just nu' + (prod === 0 ? ', verken står stilla.' : '.');
+    el('statVindNote').textContent = '≈ ' + prod + ' % av vindkraftverkets effekt just nu' + (prod === 0 ? ', verken står stilla' : '');
+
+    var flag = el('vindFlag');
+    flag.style.setProperty('--c', VINDSTEG[steg].c);
+    flag.classList.toggle('is-calm', prod === 0);
+    var statFlag = el('vindFlagStat');
+    if (statFlag) {
+      statFlag.style.setProperty('--c', VINDSTEG[steg].c);
+      statFlag.classList.toggle('is-calm', prod === 0);
+    }
+
+    el('vindKedja').innerHTML =
+      '<span>' + nf1.format(ms) + ' m/s</span>' +
+      '<span class="sep" aria-hidden="true">→</span>' +
+      '<span>' + prod + ' % produktion</span>' +
+      '<span class="sep" aria-hidden="true">→</span>' +
+      '<span class="price">' + data.priser.SE4 + ' öre/kWh i SE4</span>';
+    el('vindSteg').innerHTML = VINDSTEG.map(function (s, i) {
+      return '<span class="wstep' + (i === steg ? ' is-on' : '') + '" style="--c:' + s.c + '">' + s.label + '</span>';
+    }).join('');
+    el('vindSteg').setAttribute('aria-label',
+      'Vindstyrka i fyra steg: 0 till 4 meter per sekund, 5 till 7, 8 till 10 och 11 eller mer. Just nu ' +
+      nf1.format(ms) + ' meter per sekund, steg ' + (steg + 1) + ' av 4.');
+
+    renderVindkurva(ms);
+  }
+
+  function renderPrognos(data) {
+    var prognos = el('prognos');
+    prognos.innerHTML = '';
+    data.prognos.forEach(function (d) {
+      var card = document.createElement('article');
+      card.className = 'card fc' + (d.ton === 'high' ? ' fc-high' : d.ton === 'low' ? ' fc-low' : '');
+      var pillClass = d.lage === 'Fastställt' ? 'pill--fact' : d.lage === 'Väntar' ? 'pill--red' : 'pill--amber';
+      var vindText;
+      if (d.vind == null) vindText = d.not;
+      else if (d.dag === 'I dag') vindText = nf1.format(d.vind) + ' m/s just nu · ' + d.not;
+      else vindText = nf1.format(d.vind) + ' m/s i dygnsmedel · ' + d.not;
+      var rows = '';
+      if (d.priser) {
+        ['SE4', 'SE3', 'SE2', 'SE1'].forEach(function (zon) {
+          var v = d.priser[zon];
+          rows += '<div class="fc-zone"><span class="fz">' + zon + '</span>' +
+            '<span class="fz-price"><b>' + (v == null ? '…' : nf.format(Math.round(v))) + '</b> <small>öre/kWh</small></span></div>';
+        });
+      }
+      card.innerHTML =
+        '<div class="fc-top"><span class="fc-day">' + d.dag + '</span>' +
+        '<span class="pill ' + pillClass + '">' + d.lage + '</span></div>' +
+        (d.priser ? '<div class="fc-zones">' + rows + '</div>' : '') +
+        '<p class="fc-wind">' + vindText + '</p>';
+      prognos.appendChild(card);
+    });
+  }
+
+  /* ---------------------------- Export ---------------------------- */
+  var EXPORT = [
+    { land: 'Finland', gwh: 12063, andel: 34 },
+    { land: 'Danmark', gwh: 9119, andel: 26 },
+    { land: 'Norge', gwh: 7707, andel: 22 },
+    { land: 'Litauen', gwh: 2990, andel: 9 },
+    { land: 'Polen', gwh: 2237, andel: 6 },
+    { land: 'Tyskland', gwh: 896, andel: 3 }
+  ];
+
+  el('exportBars').innerHTML = EXPORT.map(function (e) {
+    var focus = e.land === 'Tyskland' ? ' is-focus' : '';
+    return '<div class="exp-row' + focus + '">' +
+      '<span class="exp-land">' + e.land + '</span>' +
+      '<span class="exp-bar"><i style="width:' + e.andel + '%"></i></span>' +
+      '<b>' + e.andel + ' %</b>' +
+      '<span class="exp-gwh">' + nf.format(e.gwh) + ' GWh</span>' +
+      '</div>';
+  }).join('');
+
+  /* ---------------------------- Utlandsförbindelser ---------------------------- */
+  /* Kapaciteter och flöden är avrundade exempel. Skarpa flöden hämtas från ENTSO-E. */
+  var KABLAR = [
+    { land: 'NO', kap: 3995, flode: 1200, rikt: 'in' },
+    { land: 'FI', kap: 1500, flode: 800, rikt: 'ut' },
+    { land: 'DK', kap: 1700, flode: 1100, rikt: 'ut' },
+    { land: 'DE', kap: 700, flode: 420, rikt: 'ut' },
+    { land: 'PL', kap: 600, flode: 380, rikt: 'ut' },
+    { land: 'LT', kap: 700, flode: 350, rikt: 'ut' },
+    { land: 'NL', kap: 0, flode: 0, rikt: 'ingen' }
+  ];
+
+  el('kablar').innerHTML = KABLAR.map(function (k) {
+    if (k.rikt === 'ingen') {
+      return '<div class="cable cable--none"><span class="cable-land">' + k.land + '</span><b>Ingen direktkabel</b></div>';
+    }
+    var pct = Math.round(k.flode / k.kap * 100);
+    var riktText = k.rikt === 'ut' ? 'Ut' : 'In';
+    var aria = k.land + ': ' + nf.format(k.flode) + ' av ' + nf.format(k.kap) + ' megawatt, ' + riktText.toLowerCase() + 'flöde, ' + pct + ' procent av kapaciteten.';
+    return '<div class="cable" role="img" aria-label="' + aria + '">' +
+      '<span class="cable-land">' + k.land + '</span>' +
+      '<span class="cable-dir ' + (k.rikt === 'ut' ? 'is-ut' : 'is-in') + '" aria-hidden="true">' + (k.rikt === 'ut' ? '→' : '←') + '</span>' +
+      '<b>' + nf.format(k.flode) + ' <small>MW</small></b>' +
+      '<span class="cable-cap">' + riktText + ' · ' + pct + ' %</span>' +
+      '</div>';
+  }).join('');
+
+  /* ---------------------------- Kommuner ---------------------------- */
+  var valdKommun = DATA.kommuner[0];
+  var kommunLista = el('kommunLista');
+  var sok = el('sok');
+  var senasteData = DATA;
+
+  function villaKostnadPerManad(pris) { return pris / 100 * VILLA / 12; }
+
+  function renderKommunLista(filter) {
+    var q = (filter || '').trim().toLowerCase();
+    var lista = (senasteData && senasteData.kommuner) || DATA.kommuner;
+    if (lista.indexOf(valdKommun) === -1) valdKommun = lista[0];
+    var traffar = lista.filter(function (k) {
+      var hay = (k.namn + ' ' + k.lan + ' ' + k.zon).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    kommunLista.innerHTML = '';
+    if (!traffar.length) {
+      kommunLista.innerHTML = '<p class="empty">Inga kommuner matchar sökningen.</p>';
+      return;
+    }
+    traffar.forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kommun-btn';
+      b.setAttribute('aria-pressed', k === valdKommun ? 'true' : 'false');
+      b.innerHTML = k.namn + '<span>' + k.zon + ' · ' + k.lan + '</span>';
+      b.addEventListener('click', function () {
+        valdKommun = k;
+        renderKommunLista(sok.value);
+        renderKommunDetalj();
+        el('kommunStatus').textContent = 'Visar ' + k.namn + ', elområde ' + k.zon + '.';
+      });
+      kommunLista.appendChild(b);
+    });
+  }
+
+  function kommunMejl(k) {
+    var data = senasteData;
+    var pris = data.priser[k.zon];
+    var spread = Math.max(0, pris - data.priser.SE1);
+    var villaAr = Math.round(spread / 100 * VILLA);
+    var bageriAr = Math.round(spread / 100 * BAGERI);
+    var jamforelse = spread > 0
+      ? 'Skillnaden är ' + spread + ' öre/kWh, för en villa med 20 000 kWh/år motsvarar det ' + nf.format(villaAr) + ' kr per år, och för ett lokalt bageri med 150 000 kWh/år ' + nf.format(bageriAr) + ' kr per år.'
+      : 'Kommunen har just nu samma eller lägre spotpris än SE1.';
+    return 'Hej ' + k.namn + 's politiker,\n\n' +
+      'Jag bor i ' + k.namn + ' och undrar över elpriset. Enligt Kraftkollen är spotpriset i ' + k.zon +
+      ' just nu ' + pris + ' öre/kWh, medan SE1 ligger på ' + data.priser.SE1 + ' öre/kWh. ' + jamforelse + '\n\n' +
+      'Jag skulle vilja veta:\n' +
+      '1. Hur arbetar ' + k.namn + ' för att skydda hushåll och lokala företag mot kraftiga elprischocker?\n' +
+      '2. Har kommunen kartlagt hur många lokala arbetsplatser som är elintensiva, och vad en prischock skulle innebära för dem?\n' +
+      '3. Vilken hållning har kommunen till att nya stora elanvändare, som datacenter, ansluts innan ny elproduktion finns på plats?\n\n' +
+      'Med vänlig hälsning\n[namn]\n[telefon/e-post]\n';
+  }
+
+  function renderKommunDetalj() {
+    var data = senasteData;
+    var k = valdKommun;
+    var pris = data.priser[k.zon];
+    var spread = Math.max(0, pris - data.priser.SE1);
+    var villaSpot = villaKostnadPerManad(pris);
+    var merkostnad = spread / 100 * VILLA / 12;
+    el('kommunDetalj').innerHTML =
+      '<div class="muni-head"><div><h3>' + k.namn + '</h3><p class="muted small">' + k.lan + ' · elområde ' + k.zon + '</p></div>' +
+        '<span class="pill ' + (k.zon === 'SE4' ? 'pill--red' : 'pill--amber') + '">' + k.zon + '</span></div>' +
+      '<dl class="muni-grid">' +
+        '<div><dt>Spotpris just nu</dt><dd>' + pris + ' <small>öre/kWh</small></dd></div>' +
+        '<div><dt>Nätavgift</dt><dd>' + k.nat + ' <small>öre/kWh</small></dd></div>' +
+        '<div><dt>Hushåll</dt><dd>' + nf.format(k.hushall) + '</dd></div>' +
+        '<div><dt>Småföretag</dt><dd>' + nf.format(k.foretag) + '</dd></div>' +
+        '<div><dt>Villa, spotpris/mån</dt><dd>' + kr(villaSpot) + ' <small>kr</small></dd></div>' +
+      '</dl>' +
+      (merkostnad > 0
+        ? '<p class="muni-note">Merkostnad mot SE1 för en villa: <b>' + kr(merkostnad) + ' kr/mån</b>. Jämför med kalkylatorns merkostnad mot valfritt normalpris.</p>'
+        : '<p class="muni-note">Kommunen har just nu samma eller lägre spotpris än SE1.</p>') +
+      '<button class="btn" type="button" id="kopiera">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>' +
+        'Kopiera fråga till lokalpolitiker</button>' +
+      '<p class="footnote">Frågan kopieras som färdig text, klistra in i mejl eller sociala medier.</p>';
+
+    el('kopiera').addEventListener('click', function () {
+      kopiera(kommunMejl(k));
+    });
+  }
+
+  function visaToast(text, err) {
+    var t = el('toast');
+    t.textContent = text;
+    t.className = 'toast is-on' + (err ? ' is-err' : '');
+    clearTimeout(visaToast._tid);
+    visaToast._tid = setTimeout(function () { t.className = 'toast'; }, 2800);
+  }
+
+  async function kopiera(text) {
+    var ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) {
+      var ta;
+      try {
+        ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+      finally {
+        if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+      }
+    }
+    if (ok) visaToast('Frågan är kopierad, klistra in i mejlet till dina politiker.');
+    else visaToast('Kunde inte kopiera automatiskt. Markera texten och kopiera manuellt.', true);
+  }
+
+  function renderAll(data, loading) {
+    senasteData = data;
+    renderPriser(data);
+    renderVind(data);
+    renderPrognos(data);
+    renderKommunLista(sok.value);
+    renderKommunDetalj();
+    uppdateraKalkyl();
+  }
+
+  /* ---------------------------- Händelser ---------------------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      calc.typ = btn.getAttribute('data-typ');
+      Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      uppdateraKalkyl();
+    });
+  });
+
+  prisIn.addEventListener('input', function () { anvandareHarJusterat = true; uppdateraKalkyl(); });
+  normalIn.addEventListener('input', function () { anvandareHarJusterat = true; uppdateraKalkyl(); });
+  sok.addEventListener('input', function () { renderKommunLista(sok.value); });
+
+  /* ---------------------------- Tema-växlare ---------------------------- */
+  var themeToggle = el('themeToggle');
+  var themeIcon = themeToggle ? themeToggle.querySelector('.theme-icon') : null;
+  var themeText = themeToggle ? themeToggle.querySelector('.theme-text') : null;
+
+  function applyTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      themeToggle.setAttribute('aria-label', dark ? 'Byt till ljust läge' : 'Byt till mörkt läge');
+      themeToggle.setAttribute('title', dark ? 'Byt till ljust läge' : 'Byt till mörkt läge');
+    }
+    if (themeIcon) {
+      themeIcon.textContent = dark ? '☀️' : '🌙';
+    }
+    if (themeText) {
+      themeText.textContent = dark ? 'Ljust läge' : 'Mörkt läge';
+    }
+  }
+
+  function initTheme() {
+    var saved = localStorage.getItem('kraftkollen-theme');
+    if (saved) {
+      applyTheme(saved === 'dark');
+    } else {
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark);
+    }
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      applyTheme(!isDark);
+      localStorage.setItem('kraftkollen-theme', !isDark ? 'dark' : 'light');
+    });
+  }
+
+  var retryBtn = el('retryBtn');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', function () {
+      uppdateraLive(true);
+    });
+  }
+
+  /* ---------------------------- Debatt-popup ---------------------------- */
+  var debattDialog = el('debattDialog');
+  var debateOpen = el('debateOpen');
+  if (debateOpen && debattDialog && typeof debattDialog.showModal === 'function') {
+    debateOpen.addEventListener('click', function () {
+      if (!debattDialog.open) debattDialog.showModal();
+    });
+  }
+  if (debattDialog) {
+    var debattClose = debattDialog.querySelector('.debatt-close');
+    if (debattClose) debattClose.addEventListener('click', function () { debattDialog.close(); });
+    debattDialog.addEventListener('click', function (e) {
+      if (e.target === debattDialog) debattDialog.close();
+    });
+    debattDialog.addEventListener('close', function () {
+      if (location.hash === '#debatt') {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ }
+      }
+    });
+  }
+
+  /* ---------------------------- Dela ---------------------------- */
+  var SHARE_URL = 'https://energi-hubben.github.io/Kraftkollen/';
+  var SHARE_TEXT = 'Kraftkollen: vem betalar elnotan? Live elpriser och vind i södra Sverige.';
+  var encUrl = encodeURIComponent(SHARE_URL);
+  var encText = encodeURIComponent(SHARE_TEXT);
+  var shareFb = el('shareFb');
+  var shareX = el('shareX');
+  var shareLi = el('shareLi');
+  var shareMail = el('shareMail');
+  var shareCopy = el('shareCopy');
+  var shareNative = el('shareNative');
+  if (shareFb) shareFb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encUrl;
+  if (shareX) shareX.href = 'https://twitter.com/intent/tweet?url=' + encUrl + '&text=' + encText;
+  if (shareLi) shareLi.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encUrl;
+  if (shareMail) shareMail.href = 'mailto:?subject=' + encodeURIComponent('Kraftkollen: vem betalar elnotan?') + '&body=' + encodeURIComponent('Live elpriser och vind, och hur utlandskablar, datacenter och elnätskö påverkar elnotan i södra Sverige. ' + SHARE_URL);
+  if (shareCopy) shareCopy.addEventListener('click', function () { kopiera(SHARE_URL); });
+  if (shareNative && navigator.share) {
+    shareNative.hidden = false;
+    shareNative.addEventListener('click', function () {
+      navigator.share({ title: 'Kraftkollen', text: SHARE_TEXT, url: SHARE_URL }).catch(function () {});
+    });
+  }
+
+  initTheme();
+
+  /* ---------------------------- Start ---------------------------- */
+  renderAll(DATA, false);
+  setStatus(DATA.uppdaterad, false, false);
+  if (location.hash) handleHash();
+  window.addEventListener('hashchange', handleHash);
+
+  var uppdaterar = false;
+
+  function uppdateraLive(tvinga) {
+    if (uppdaterar) return Promise.resolve();
+    uppdaterar = true;
+    return loadData(tvinga)
+      .then(function (data) {
+        renderAll(data, false);
+        setStatus(data.uppdaterad, data.live, false);
+      })
+      .catch(function (fel) {
+        setStatus(senasteData.uppdaterad, false, true);
+        if (window.console && console.warn) console.warn('Kraftkollen: kunde inte hämta live-data.', fel);
+      })
+      .finally(function () { uppdaterar = false; });
+  }
+
+  uppdateraLive(false);
+
+  /* Priser byts var 15:e minut – håll sidan färsk utan omladdning. */
+  setInterval(function () {
+    if (document.visibilityState !== 'hidden') uppdateraLive(true);
+  }, CACHE_TTL);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' &&
+        Date.now() - new Date(senasteData.uppdaterad).getTime() > CACHE_TTL) {
+      uppdateraLive(true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
