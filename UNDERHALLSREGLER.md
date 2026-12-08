@@ -36,7 +36,7 @@ Här är de nya underhållsreglerna som ersätter de äldre reglerna i Ändringa
 
 16. **Logotyp/motto**: `tiger-wide.png` används i sidhuvudet och i debattpanelens vänsterkolumn, med mottot "En svensk tiger inte!!!" under logotypen. `tiger-square.png` är favicon och `logotyp.jpeg` är full logotyp för press/spridning. Ändra inte färger eller motiv utan att uppdatera alla tre filerna; håll motivet mot mörk bakgrund.
 
-17. **Pizzaugnsschablon**: Antagandet är 6 kW i 10 timmar per dygn i 30 dagar = 1 800 kWh/månad. Kostnaden räknas från livepriserna och visas både i statistikraden och i den redaktionella slutsatsen. Ändra inte antagandet utan att uppdatera båda ställena.
+17. **Pizzaugnsschablon**: Antagandet är 6 kW i 10 timmar per dygn i 30 dagar = 1 800 kWh/månad. Kostnaden räknas från livepriserna och visas per elområde i två kort (SE1–SE2 och SE3–SE4) samt i den redaktionella slutsatsen. Ändra inte antagandet utan att uppdatera alla ställen.
 
 18. **Sponsring**: Sidan är ideell men inte "reklambefriad"; framtida sponsorstöd får förekomma. Sektionen "Vill du bli sponsor?" är tillfälligt borttagen och kan återinföras. Håll sponsorinnehåll tydligt markerat och åtskilt från fakta.
 
@@ -45,6 +45,8 @@ Här är de nya underhållsreglerna som ersätter de äldre reglerna i Ändringa
 20. **Om och kontakt**: Sidan ska ha en "Om Kraftkollen"-sektion som anger att redaktionen drivs ideellt av Energi-hubben, samt kontaktadressen `svensson.fika@gmail.com`. Kontaktuppgifterna ska vara klickbara (`mailto:`) och hållas uppdaterade.
 
 21. **Energifattigdom**: Begreppet förklaras kort i faktarutan med definition enligt Wikimedia/Wikipedia. Används det i debatttexten ska det finnas täckning och länk.
+
+22. **Prognosrader**: 3-dagars prisöverblick visar dygnsmedel per elområde (SE4, SE3, SE2, SE1) för i dag och i morgon. Dag 3 visar vindprognos och att priset fastställs senare. Rubriken för staplarna är "Spotpris per elområde just nu".
 
 ---
 
