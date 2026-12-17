@@ -8,7 +8,7 @@ En oberoende informationssida om elpriser, vindkraft och effektuttag i Sverige o
 
 **Live-sida:** https://energi-hubben.github.io/Kraftkollen/
 
-**Kontakt:** Svensson.Fika@gmail.com
+**Kontakt:** fika-vibe@proton.me
 
 ## Om projektet
 

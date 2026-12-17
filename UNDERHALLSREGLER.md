@@ -36,17 +36,25 @@ Här är de nya underhållsreglerna som ersätter de äldre reglerna i Ändringa
 
 16. **Logotyp/motto**: `tiger-wide.png` används i sidhuvudet och i debattpanelens vänsterkolumn, med mottot "En svensk tiger inte!!!" under logotypen. `tiger-square.png` är favicon och `logotyp.jpeg` är full logotyp för press/spridning. Ändra inte färger eller motiv utan att uppdatera alla tre filerna; håll motivet mot mörk bakgrund.
 
-17. **Pizzaugnsschablon**: Antagandet är 6 kW i 10 timmar per dygn i 30 dagar = 1 800 kWh/månad. Kostnaden räknas från livepriserna och visas per elområde i två kort (SE1–SE2 och SE3–SE4) samt i den redaktionella slutsatsen. Ändra inte antagandet utan att uppdatera alla ställen.
+17. **Pizzaugnsschablon**: Antagandet är 6 kW i 10 timmar per dygn i 30 dagar = 1 800 kWh/månad. Kostnaden räknas från livepriserna och visas i kostnadsraden under 3-dagars prisöverblick. De två pizzaugnskorten i toppen och den redaktionella slutsatsen togs bort 17 december 2026. Ändra inte antagandet utan att uppdatera alla ställen.
 
 18. **Sponsring**: Sidan är ideell men inte "reklambefriad"; framtida sponsorstöd får förekomma. Sektionen "Vill du bli sponsor?" är tillfälligt borttagen och kan återinföras. Håll sponsorinnehåll tydligt markerat och åtskilt från fakta.
 
 19. **Vindflaggan**: När vindproduktionen är 0 % ska utropstecknet vara rött (nära RAL 3026) och blinkande, placerat vid höger kant i vindrutan. Blinkningen stängs av vid `prefers-reduced-motion` och i utskrift.
 
-20. **Om och kontakt**: Sidan ska ha en "Om Kraftkollen"-sektion som anger att redaktionen drivs ideellt av Energi-hubben, samt kontaktadressen `svensson.fika@gmail.com`. Kontaktuppgifterna ska vara klickbara (`mailto:`) och hållas uppdaterade.
+20. **Om och kontakt**: Sidan ska ha en "Om Kraftkollen"-sektion som anger att redaktionen drivs ideellt av Energi-hubben, samt kontaktadressen `fika-vibe@proton.me`. Kontaktuppgifterna ska vara klickbara (`mailto:`) och hållas uppdaterade.
 
 21. **Energifattigdom**: Begreppet förklaras kort i faktarutan med definition enligt Wikimedia/Wikipedia. Används det i debatttexten ska det finnas täckning och länk.
 
 22. **Prognosrader**: 3-dagars prisöverblick visar dygnsmedel per elområde (SE4, SE3, SE2, SE1) för i dag och i morgon. Dag 3 visar vindprognos och att priset fastställs senare. Rubriken för staplarna är "Spotpris per elområde just nu".
+
+23. **Vindprognos 5 dygn**: Prognosen visar i morgon plus fyra dagar; dagen i dag visas inte eftersom den finns i realtid i vindkortet ovanför. Tre områden i ordningen norra Tyskland, Jylland och södra Sverige (SE4), med dygnsmedel i m/s och uppskattad andel av märkeffekt. Färgskalan visas som röda, gula och gröna staplar: rött under 5 m/s, gult 5–<11 m/s och grönt 11 m/s eller mer. Teckenförklaringen ska visa tre små staplar, inte rutor. Tabellen är den textbaserade motsvarigheten och ska visa samma värden och kategorier.
+
+24. **Elprisjämförelsen i toppen**: Rutan visar hur många gånger så mycket spotpriset i SE4 är som i SE1 just nu, för pizzerior och bagerier. Värdet räknas om från livepriserna med en eller två decimaler; det är en priskvot, inte en faktura. Nätavgift, skatt och moms ingår inte. Kvoten kan vara under 1 om SE4 är billigare än SE1.
+
+25. **Vind- & prisradar och flikar**: Radaravsnittet ligger direkt under statusraden ("Uppdaterad …") som en egen sektion, inte en flik. Det innehåller vind, 3-dagars prisöverblick (mellan vindkortet och spotpris/gas), spotpris, gas och vindprognos. Flikarna 01 Vind & pris, 02 Datacenter & kommun och 03 Kalkylator ligger efter vindprognosen. Fliken Vind & pris innehåller månadspriser och export. `#pris` väljer Vind & pris-fliken. "Varför ökar elbehovet?" och nyhetstickern ligger efter flikarnas paneler.
+
+26. **Gas jämfört med el**: Jämförelsen är ett räkneexempel. TTF-terminen (frontmånad, fördröjd) räknas om till öre/kWh med EUR/SEK-kursen från elpris-API:et och jämförs med SE4 spot just nu i EUR/MWh. Gas till el antas 55 % verkningsgrad; brytpunkten är elpriset i EUR/MWh gånger verkningsgraden, med 50–60 % som intervall. Räkneexemplet bortser från CO2-pris, kapital och nät och blandar termin och spot; det ska stå i fotnoten och i "Så räknar vi".
 
 ---
 
