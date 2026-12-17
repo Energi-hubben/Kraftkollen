@@ -4,8 +4,8 @@
 
 ## Roll och konto
 
-- Avsändare: **Fika Svensson, Kraftkollen** — ideell, politiskt obunden elprissida.
-- Konto: **svensson.fika@gmail.com** (Gmail).
+- Avsändare: **Jan Doverborn, Kraftkollen** — ideell, politiskt obunden elprissida.
+- Konto: **fika-vibe@proton.me** (publik kontakt). Utskick sker tills vidare via det SMTP-konto som finns i `smtp.env`; byt till Proton när SMTP-uppgifter finns.
 - Inloggning sker **endast** med app-lösenord. Kontolösenordet används aldrig och
   lagras aldrig. 2FA ska vara påslaget på kontot.
 - App-lösenordet sparas i `~/.config/kraftkollen/smtp.env` (rättigheter 600), aldrig i
@@ -32,7 +32,7 @@
   "Jag får be att återkomma om detta" och vidaresänd frågan till
   **jan.doverborn@gmail.com**.
 - Ton: saklig, ideell, politiskt obunden. Inga partipolitiska ställningstaganden.
-- Signera alltid: **Fika Svensson, Kraftkollen**.
+- Signera alltid: **Jan Doverborn, Kraftkollen**.
 - Sedvanliga artighetsfraser; kort hellre än långt.
 
 ## Skräppost och vitlista

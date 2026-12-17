@@ -9,7 +9,7 @@ Platshållare: `{{företag}}`, `{{ort}}`, `{{verksamhet}}` (t.ex. "bageri", "tv�
 
 Hej {{företag}},
 
-Jag heter Fika Svensson och driver Kraftkollen — en ideell och politiskt obunden sida
+Jag heter Jan Doverborn och driver Kraftkollen — en ideell och politiskt obunden sida
 som visar elpriserna live och förklarar varför elen i södra Sverige ofta kostar
 betydligt mer än i norr.
 
@@ -30,8 +30,8 @@ Svara gärna kort — ett par rader räcker. Vill ni inte ha fler mejl från oss
 säg bara till, så tar vi bort er direkt.
 
 Vänliga hälsningar,
-Fika Svensson, Kraftkollen
-svensson.fika@gmail.com
+Jan Doverborn, Kraftkollen
+fika-vibe@proton.me
 
 "En svensk tiger inte!!!"
 
@@ -48,7 +48,7 @@ Kraftkollen (https://energi-hubben.github.io/Kraftkollen/). Jag förstår att de
 är högsäsong — ett par rader räcker, och vill ni inte ha fler mejl säger ni bara till.
 
 Vänliga hälsningar,
-Fika Svensson, Kraftkollen
+Jan Doverborn, Kraftkollen
 
 ---
 

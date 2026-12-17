@@ -32,7 +32,7 @@ Här är de nya underhållsreglerna som ersätter de äldre reglerna i Ändringa
 
 14. **Nyhetsticker**: En rad högst upp under elbehovsrutan, med högst sex aktuella länkar, **riktiga nyhetsrubriker** (inte redaktionella omformuleringar) och källa i `title`. Den rullar långsamt, pausar vid hover/fokus och respekterar `prefers-reduced-motion` (då döljs dubbletterna). Uppdateras manuellt och länkar öppnas med `rel="noopener"`.
 
-15. **Spridning/SEO**: `canonical`, `og:url`, `og:image` (1200×630), `twitter:summary_large_image`, JSON-LD, `sitemap.xml` och `robots.txt` ska peka på aktuell publika adress. När adressen ändras: uppdatera canonical/og:url/og:image, sitemap, robots, `SHARE_URL` i JavaScript samt README. OG-bilden (`og.png`) får inte innehålla dynamiska siffror som snabbt blir fel, använd stabila fakta (t.ex. rekordpriset).
+15. **Spridning/SEO**: `canonical`, `og:url`, `og:image` (1200×630), `twitter:summary_large_image`, JSON-LD, `sitemap.xml` och `robots.txt` ska peka på aktuell publika adress. När adressen ändras: uppdatera canonical/og:url/og:image, sitemap, robots, `SHARE_URL` i JavaScript samt README. OG-bilden (`og.png`) får inte innehålla dynamiska siffror, gamla adresser eller gamla kontaktuppgifter; använd budskapet, rätt logotyp och aktuell adress.
 
 16. **Logotyp/motto**: `tiger-wide.png` används i sidhuvudet och i debattpanelens vänsterkolumn, med mottot "En svensk tiger inte!!!" under logotypen. `tiger-square.png` är favicon och `logotyp.jpeg` är full logotyp för press/spridning. Ändra inte färger eller motiv utan att uppdatera alla tre filerna; håll motivet mot mörk bakgrund.
 
