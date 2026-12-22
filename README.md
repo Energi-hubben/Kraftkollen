@@ -8,13 +8,13 @@ En oberoende informationssida om elpriser, vindkraft och effektuttag i Sverige o
 
 **Live-sida:** https://energi-hubben.github.io/Kraftkollen/
 
-**Kontakt:** fika-vibe@proton.me
+**Kontakt:** svensson.fika@gmail.com
 
 ## Om projektet
 
 Kraftkollen är ett ideellt initiativ som drivs av Energi-hubben för att visualisera och synliggöra sambanden kring dagens elpriser och elsystem. 
 
-Sidan är byggd som en enda statisk HTML-fil (`index.html`) utan backend eller spårning. Den kan köras direkt från fil eller publiceras på valfri statisk hosting.
+Sidan är byggd som en enda statisk HTML-fil (`index.html`) utan backend. Den saknar reklam och cookies och använder GoatCounter för cookiefri besöksmätning. Den kan köras direkt från fil eller publiceras på valfri statisk hosting.
 
 ## Filer
 

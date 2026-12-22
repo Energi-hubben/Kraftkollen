@@ -1,15 +1,22 @@
 # Rutin för mail-hantering — Kraftkollen
 
-*Status: förslag, gäller efter att Jan bekräftat reglerna. Uppdaterad 7 december 2026.*
+*Status: förslag, gäller efter att Jan bekräftat reglerna. Uppdaterad 22 december 2026.*
+
+## Var uppgifterna finns
+
+- Gmail-konto: **svensson.fika@gmail.com**.
+- Inloggningsuppgifter: **`~/.config/kraftkollen/smtp.env`** (rättigheter 600) med `SMTP_USER` och `SMTP_PASS` (app-lösenord). Filen får aldrig ligga i repot, i Syncthing-mappen eller i chatten.
+- Verktygen använder IMAP (`imap.gmail.com:993`) och SMTP (`smtp.gmail.com:465`) med app-lösenord, inte Gmail API eller OAuth.
+- Verktyg: `tools/kolla_inkorg.py` (inkorgen), `tools/utskick.py`, `tools/skicka_mail.py` och `tools/skicka_lista.py` (utskick), `tools/utm.py` (UTM-märkning av länkar).
 
 ## Roll och konto
 
 - Avsändare: **Jan Doverborn, Kraftkollen** — ideell, politiskt obunden elprissida.
-- Konto: **fika-vibe@proton.me** (publik kontakt). Utskick sker tills vidare via det SMTP-konto som finns i `smtp.env`; byt till Proton när SMTP-uppgifter finns.
+- Konto och publik kontakt: **svensson.fika@gmail.com**. Utskick, svar och inkorgsläsning sker via detta konto.
 - Inloggning sker **endast** med app-lösenord. Kontolösenordet används aldrig och
   lagras aldrig. 2FA ska vara påslaget på kontot.
 - App-lösenordet sparas i `~/.config/kraftkollen/smtp.env` (rättigheter 600), aldrig i
-  repot eller i chatten. Det återkallas i Google-kontot när uppdraget är slut.
+  repot eller i chatten. Lösenordet återkallas i Google-kontot när uppdraget är slut.
 
 ## Daglig genomgång
 
@@ -66,6 +73,28 @@
 - Alla utskick loggas i `docs/utskick-logg.csv`; adresser som redan fått mejl hoppas
   över automatiskt.
 - Den som säger "ta bort mig" stryks direkt och får inga fler mejl.
+
+## UTM-märkning av utskick (GoatCounter)
+
+- Kraftkollen mäter besök med cookiefri statistik i GoatCounter. Nya utskick ska
+  märka länkarna till webbplatsen med UTM, så att olika kampanjer syns i statistiken.
+- Kampanjnamnet (utm_campaign) ska vara beskrivande, t.ex. `bagerier-2027-01` eller
+  `elbolag-varvning`. Använd gemener, siffror och bindestreck, inte mellanslag.
+- Verktyget `tools/utm.py` lägger till `utm_source=epost`, `utm_medium=email` och
+  `utm_campaign=<namn>` på alla länkar till webbplatsen, i både HTML och text.
+  Andra länkar ändras inte och länkar som redan har UTM lämnas orörda.
+- Exempel, HTML-utskick (kör alltid torrkörning först):
+  ```
+  python3 tools/skicka_lista.py --antal 10 --utm-kampanj bagerier-2027-01 --dry-run
+  ```
+  Textutskick:
+  ```
+  python3 tools/utskick.py --dry-run --limit 3 --utm-kampanj bagerier-2027-01
+  ```
+- I mejlet blir en länk då t.ex.
+  `https://energi-hubben.github.io/Kraftkollen/?utm_source=epost&utm_medium=email&utm_campaign=bagerier-2027-01`
+- Redan skickade mejl kan inte mätas i efterhand. UTM läggs på först vid en ny
+  sändning; tidigare mejl och sparade mallkopior ändras inte retroaktivt.
 
 ## Slut på uppdraget
 

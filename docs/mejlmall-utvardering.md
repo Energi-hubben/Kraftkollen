@@ -31,7 +31,7 @@ säg bara till, så tar vi bort er direkt.
 
 Vänliga hälsningar,
 Jan Doverborn, Kraftkollen
-fika-vibe@proton.me
+svensson.fika@gmail.com
 
 "En svensk tiger inte!!!"
 

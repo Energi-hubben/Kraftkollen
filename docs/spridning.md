@@ -1,6 +1,6 @@
 # Spridningspaket för Kraftkollen
 
-Uppdaterad 6 december 2026. Publik adress: https://energi-hubben.github.io/Kraftkollen/
+Uppdaterad 22 december 2026. Publik adress: https://energi-hubben.github.io/Kraftkollen/
 
 ## 1. Det som redan är på plats i sidan
 
@@ -63,10 +63,11 @@ Skicka kort till Sydsvenskan, Helsingborgs Dagblad, Skånska Dagbladet och P4 Ma
 4. När den är verifierad: skicka in `sitemap.xml` under **Sitemaps**.
 5. Bing Webmaster Tools kan importera från Search Console.
 
-## 5. Mätning (frivilligt, cookiefritt)
+## 5. Mätning (GoatCounter, cookiefri)
 
-- Cloudflare Web Analytics eller GoatCounter ger besöksstatistik utan cookies. Kräver konto; kan läggas in som litet skript.
-- Vill du hellre vara helt utan spårning: hoppa över detta, sidan fungerar utan.
+- Sidan använder GoatCounter för cookiefri besöksmätning. Sidan sätter inga cookies.
+- Dashboard: https://kraftkollen.goatcounter.com
+- Framtida mejl ska använda UTM-parametrar via mejlverktyget, så att besök som kommer från utskicken kan särskiljas i GoatCounter.
 
 ## 6. Checklista före varje spridningsinsats
 

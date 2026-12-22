@@ -42,7 +42,7 @@ Här är de nya underhållsreglerna som ersätter de äldre reglerna i Ändringa
 
 19. **Vindflaggan**: När vindproduktionen är 0 % ska utropstecknet vara rött (nära RAL 3026) och blinkande, placerat vid höger kant i vindrutan. Blinkningen stängs av vid `prefers-reduced-motion` och i utskrift.
 
-20. **Om och kontakt**: Sidan ska ha en "Om Kraftkollen"-sektion som anger att redaktionen drivs ideellt av Energi-hubben, samt kontaktadressen `fika-vibe@proton.me`. Kontaktuppgifterna ska vara klickbara (`mailto:`) och hållas uppdaterade.
+20. **Om och kontakt**: Sidan ska ha en "Om Kraftkollen"-sektion som anger att redaktionen drivs ideellt av Energi-hubben, samt kontaktadressen `svensson.fika@gmail.com`. Kontaktuppgifterna ska vara klickbara (`mailto:`) och hållas uppdaterade.
 
 21. **Energifattigdom**: Begreppet förklaras kort i faktarutan med definition enligt Wikimedia/Wikipedia. Används det i debatttexten ska det finnas täckning och länk.
 
@@ -55,6 +55,8 @@ Här är de nya underhållsreglerna som ersätter de äldre reglerna i Ändringa
 25. **Vind- & prisradar och flikar**: Radaravsnittet ligger direkt under statusraden ("Uppdaterad …") som en egen sektion, inte en flik. Det innehåller vind, 3-dagars prisöverblick (mellan vindkortet och spotpris/gas), spotpris, gas och vindprognos. Flikarna 01 Vind & pris, 02 Datacenter & kommun och 03 Kalkylator ligger efter vindprognosen. Fliken Vind & pris innehåller månadspriser och export. `#pris` väljer Vind & pris-fliken. "Varför ökar elbehovet?" och nyhetstickern ligger efter flikarnas paneler.
 
 26. **Gas jämfört med el**: Jämförelsen är ett räkneexempel. TTF-terminen (frontmånad, fördröjd) räknas om till öre/kWh med EUR/SEK-kursen från elpris-API:et och jämförs med SE4 spot just nu i EUR/MWh. Gas till el antas 55 % verkningsgrad; brytpunkten är elpriset i EUR/MWh gånger verkningsgraden, med 50–60 % som intervall. Räkneexemplet bortser från CO2-pris, kapital och nät och blandar termin och spot; det ska stå i fotnoten och i "Så räknar vi".
+
+27. **Besöksmätning (GoatCounter)**: Sidan använder GoatCounter (https://kraftkollen.goatcounter.com) för cookiefri besöksmätning. Snippeten ligger en gång i `<head>` i index.html. Sidan sätter inga cookies. Kontouppgifter till GoatCounter får aldrig ligga i repot, och snippeten ändras inte utan ny Chromium-verifiering enligt regel 12.
 
 ---
 
